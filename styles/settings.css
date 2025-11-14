@@ -1,0 +1,332 @@
+/* 系统设置页面样式 */
+
+.settings-menu {
+    display: flex;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    margin-bottom: 24px;
+    overflow-x: auto;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    padding: 16px 24px;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.menu-item:hover {
+    background-color: #f8fafc;
+    color: #3b82f6;
+}
+
+.menu-item.active {
+    border-bottom-color: #3b82f6;
+    color: #3b82f6;
+    background-color: #f0f9ff;
+}
+
+.menu-item i {
+    margin-right: 8px;
+    font-size: 16px;
+}
+
+.settings-content {
+    position: relative;
+}
+
+.settings-section {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.settings-section.active {
+    display: block;
+}
+
+.section-header {
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.section-header h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 24px;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 8px;
+}
+
+.section-header h2 i {
+    color: #3b82f6;
+}
+
+.section-header p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.settings-form {
+    max-width: 600px;
+}
+
+.user-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.user-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px;
+    background: #f8fafc;
+    border-radius: 8px;
+    border-left: 4px solid #3b82f6;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+}
+
+.user-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.user-name {
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.user-email {
+    font-size: 14px;
+    color: #64748b;
+}
+
+.user-role {
+    margin: 0 20px;
+}
+
+.role-badge {
+    padding: 4px 12px;
+    border-radius: 16px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.role-badge.admin {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.role-badge.operator {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.role-badge.viewer {
+    background: #f0fdf4;
+    color: #15803d;
+}
+
+.user-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.add-user-section {
+    text-align: center;
+    padding: 24px;
+    border: 2px dashed #d1d5db;
+    border-radius: 8px;
+}
+
+.notification-settings {
+    max-width: 600px;
+}
+
+.notification-group {
+    margin-bottom: 32px;
+    padding: 20px;
+    background: #f8fafc;
+    border-radius: 8px;
+}
+
+.notification-group h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.notification-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.notification-item:last-child {
+    border-bottom: none;
+}
+
+.notification-desc {
+    font-size: 14px;
+    color: #64748b;
+}
+
+.security-settings {
+    max-width: 600px;
+}
+
+.api-settings {
+    max-width: 800px;
+}
+
+.api-key-card {
+    padding: 20px;
+    background: #f8fafc;
+    border-radius: 8px;
+    border-left: 4px solid #059669;
+    margin-bottom: 24px;
+}
+
+.api-key-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.api-key-header h4 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.api-status.active {
+    color: #059669;
+    font-weight: 600;
+}
+
+.api-key-value {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.api-key-value code {
+    background: #e2e8f0;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-family: monospace;
+    flex: 1;
+}
+
+.api-key-info {
+    display: flex;
+    gap: 16px;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.backup-settings {
+    max-width: 800px;
+}
+
+.backup-info {
+    display: flex;
+    gap: 32px;
+    margin-bottom: 24px;
+    padding: 20px;
+    background: #f8fafc;
+    border-radius: 8px;
+}
+
+.backup-stat {
+    text-align: center;
+}
+
+.backup-stat .stat-value {
+    font-size: 24px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+.backup-stat .stat-label {
+    font-size: 14px;
+    color: #64748b;
+}
+
+.backup-actions {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 32px;
+}
+
+.backup-schedule {
+    padding: 20px;
+    background: #f8fafc;
+    border-radius: 8px;
+}
+
+.backup-schedule h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1e293b;
+    margin-bottom: 16px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    .settings-menu {
+        flex-direction: column;
+    }
+    
+    .menu-item {
+        justify-content: center;
+        border-bottom: none;
+        border-right: 3px solid transparent;
+    }
+    
+    .menu-item.active {
+        border-right-color: #3b82f6;
+        border-bottom: none;
+    }
+    
+    .backup-info {
+        flex-direction: column;
+        gap: 16px;
+    }
+    
+    .backup-actions {
+        flex-direction: column;
+    }
+}

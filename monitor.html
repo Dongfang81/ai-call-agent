@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>实时监听 - AI呼叫智能体平台</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/monitor.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 侧边栏 -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-robot"></i> <span>AI呼叫智能体</span></h2>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>首页</span>
+                </a>
+                <a href="agents.html" class="nav-item">
+                    <i class="fas fa-user-robot"></i>
+                    <span>Agent管理</span>
+                </a>
+                <a href="tasks.html" class="nav-item">
+                    <i class="fas fa-phone"></i>
+                    <span>外呼任务</span>
+                </a>
+                <a href="monitor.html" class="nav-item active">
+                    <i class="fas fa-headphones"></i>
+                    <span>实时监听</span>
+                </a>
+                <a href="review.html" class="nav-item">
+                    <i class="fas fa-history"></i>
+                    <span>呼叫回顾</span>
+                </a>
+                <a href="analytics.html" class="nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>数据分析</span>
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    <span>系统设置</span>
+                </a>
+                <a href="help.html" class="nav-item">
+                    <i class="fas fa-question-circle"></i>
+                    <span>帮助中心</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- 主内容区域 -->
+        <div class="main-content">
+            <!-- 顶部导航栏 -->
+            <div class="top-navbar">
+                <div class="nav-left">
+                    <div class="nav-title">实时监听中心</div>
+                    <div class="breadcrumb">
+                        <a href="dashboard.html">首页</a>
+                        <i class="fas fa-chevron-right"></i>
+                        <span>实时监听</span>
+                    </div>
+                </div>
+                
+                <div class="nav-right">
+                    <div class="nav-icon" title="消息通知">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">8</span>
+                    </div>
+                    <div class="nav-icon" title="全局搜索">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="nav-icon" title="刷新数据">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <div class="user-info">
+                        <div class="user-avatar">谢</div>
+                        <div class="user-name">谢东方</div>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 内容区域 -->
+            <div class="content-area">
+                <!-- 页面头部 -->
+                <div class="page-header">
+                    <div class="header-left">
+                        <h1>实时监听中心</h1>
+                        <p>实时监控正在进行中的呼叫，监听对话内容，必要时接管通话</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-outline" id="autoRefreshToggle">
+                            <i class="fas fa-sync-alt"></i>
+                            自动刷新
+                        </button>
+                        <button class="btn btn-primary" id="filterBtn">
+                            <i class="fas fa-filter"></i>
+                            筛选条件
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 监听控制面板 -->
+                <div class="row">
+                    <div class="col">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <i class="fas fa-volume-up"></i>
+                                    监听控制面板
+                                </div>
+                                <div class="card-actions">
+                                    <span class="badge badge-live">
+                                        <i class="fas fa-circle"></i>
+                                        实时监听中
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="monitor-controls">
+                                    <div class="control-group">
+                                        <label>监听模式：</label>
+                                        <select id="monitorMode" class="form-control">
+                                            <option value="listen-only">仅监听</option>
+                                            <option value="listen-takeover">监听+接管</option>
+                                            <option value="silent-monitor">静默监听</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="control-group">
+                                        <label>音量控制：</label>
+                                        <div class="volume-control">
+                                            <button class="volume-btn">
+                                                <i class="fas fa-volume-down"></i>
+                                            </button>
+                                            <input type="range" id="volumeSlider" min="0" max="100" value="80" class="volume-slider">
+                                            <button class="volume-btn">
+                                                <i class="fas fa-volume-up"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="control-group">
+                                        <label>接管条件：</label>
+                                        <div class="takeover-conditions">
+                                            <label class="checkbox-container">
+                                                <input type="checkbox" id="condition1" checked>
+                                                <span class="checkmark"></span>
+                                                客户情绪激动
+                                            </label>
+                                            <label class="checkbox-container">
+                                                <input type="checkbox" id="condition2" checked>
+                                                <span class="checkmark"></span>
+                                                Agent处理困难
+                                            </label>
+                                            <label class="checkbox-container">
+                                                <input type="checkbox" id="condition3">
+                                                <span class="checkmark"></span>
+                                                重要客户通话
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 进行中通话列表 -->
+                <div class="row">
+                    <div class="col">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <i class="fas fa-phone"></i>
+                                    进行中通话列表
+                                </div>
+                                <div class="card-actions">
+                                    <span class="total-count">
+                                        共 <span id="activeCallsCount">0</span> 个进行中通话
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="active-calls-list" id="activeCallsList">
+                                    <!-- 动态生成的通话列表 -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 当前监听通话详情 -->
+                <div class="row" id="currentCallDetail" style="display: none;">
+                    <div class="col">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <i class="fas fa-headphones"></i>
+                                    当前监听通话
+                                </div>
+                                <div class="card-actions">
+                                    <button class="btn btn-outline btn-sm" id="stopListening">
+                                        <i class="fas fa-stop"></i>
+                                        停止监听
+                                    </button>
+                                    <button class="btn btn-danger btn-sm" id="takeoverCall">
+                                        <i class="fas fa-hand-paper"></i>
+                                        接管通话
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="call-detail">
+                                    <div class="call-info">
+                                        <div class="info-row">
+                                            <span class="info-label">通话ID：</span>
+                                            <span class="info-value" id="callId">C20251113123456</span>
+                                        </div>
+                                        <div class="info-row">
+                                            <span class="info-label">客户：</span>
+                                            <span class="info-value" id="customerName">张先生</span>
+                                            <span class="info-subtext" id="customerPhone">138****1234</span>
+                                        </div>
+                                        <div class="info-row">
+                                            <span class="info-label">Agent：</span>
+                                            <span class="info-value" id="agentName">张经理</span>
+                                            <span class="info-subtext" id="agentType">金融Agent</span>
+                                        </div>
+                                        <div class="info-row">
+                                            <span class="info-label">通话时长：</span>
+                                            <span class="info-value" id="callDuration">03:45</span>
+                                        </div>
+                                        <div class="info-row">
+                                            <span class="info-label">通话状态：</span>
+                                            <span class="info-value">
+                                                <span class="badge badge-live">进行中</span>
+                                            </span>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="conversation-panel">
+                                        <div class="conversation-header">
+                                            <h4>实时对话内容</h4>
+                                            <div class="conversation-controls">
+                                                <button class="btn btn-sm btn-outline" id="pauseTranscription">
+                                                    <i class="fas fa-pause"></i>
+                                                    暂停记录
+                                                </button>
+                                                <button class="btn btn-sm btn-outline" id="clearTranscription">
+                                                    <i class="fas fa-trash"></i>
+                                                    清空记录
+                                                </button>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="conversation-content" id="conversationContent">
+                                            <!-- 实时对话内容将在这里显示 -->
+                                        </div>
+                                        
+                                        <div class="conversation-input">
+                                            <div class="input-group">
+                                                <input type="text" id="interventionInput" placeholder="输入干预指令或接管的开场白..." class="form-control">
+                                                <button class="btn btn-primary" id="sendIntervention">
+                                                    <i class="fas fa-paper-plane"></i>
+                                                    发送
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="call-metrics">
+                                        <div class="metrics-row">
+                                            <div class="metric-item">
+                                                <div class="metric-value" id="customerSentiment">中性</div>
+                                                <div class="metric-label">客户情绪</div>
+                                            </div>
+                                            <div class="metric-item">
+                                                <div class="metric-value" id="conversationScore">85%</div>
+                                                <div class="metric-label">对话质量</div>
+                                            </div>
+                                            <div class="metric-item">
+                                                <div class="metric-value" id="silenceRate">12%</div>
+                                                <div class="metric-label">沉默时间</div>
+                                            </div>
+                                            <div class="metric-item">
+                                                <div class="metric-value" id="interruptions">3</div>
+                                                <div class="metric-label">打断次数</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 接管成功提示 -->
+                <div class="row" id="takeoverSuccess" style="display: none;">
+                    <div class="col">
+                        <div class="card success-card">
+                            <div class="card-body">
+                                <div class="success-content">
+                                    <i class="fas fa-check-circle"></i>
+                                    <div class="success-text">
+                                        <h4>通话接管成功</h4>
+                                        <p>您已成功接管当前通话，客户不会察觉到通话已从AI切换到人工</p>
+                                    </div>
+                                    <button class="btn btn-outline" id="continueTakeover">
+                                        继续通话
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 接管确认模态框 -->
+    <div id="takeoverConfirmModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>确认接管通话</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="warning-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <p>您即将接管当前通话，接管后：</p>
+                <ul>
+                    <li>AI Agent将停止发言，由您继续与客户对话</li>
+                    <li>客户将不会察觉到通话已从AI切换到人工</li>
+                    <li>通话将继续保持，不会中断</li>
+                </ul>
+                <p><strong>请确认您已准备好与客户继续对话。</strong></p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancelTakeover">取消</button>
+                <button class="btn btn-danger" id="confirmTakeover">确认接管</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/monitor.js"></script>
+</body>
+</html>

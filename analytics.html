@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据分析 - AI呼叫智能体平台</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/analytics.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 侧边栏 -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-robot"></i> <span>AI呼叫智能体</span></h2>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>首页</span>
+                </a>
+                <a href="agents.html" class="nav-item">
+                    <i class="fas fa-user-robot"></i>
+                    <span>Agent管理</span>
+                </a>
+                <a href="tasks.html" class="nav-item">
+                    <i class="fas fa-phone"></i>
+                    <span>外呼任务</span>
+                </a>
+                <a href="monitor.html" class="nav-item">
+                    <i class="fas fa-headphones"></i>
+                    <span>实时监听</span>
+                </a>
+                <a href="review.html" class="nav-item">
+                    <i class="fas fa-history"></i>
+                    <span>呼叫回顾</span>
+                </a>
+                <a href="analytics.html" class="nav-item active">
+                    <i class="fas fa-chart-line"></i>
+                    <span>数据分析</span>
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    <span>系统设置</span>
+                </a>
+                <a href="help.html" class="nav-item">
+                    <i class="fas fa-question-circle"></i>
+                    <span>帮助中心</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- 主内容区域 -->
+        <div class="main-content">
+            <!-- 顶部导航栏 -->
+            <div class="top-navbar">
+                <div class="nav-left">
+                    <div class="nav-title">数据分析中心</div>
+                    <div class="breadcrumb">
+                        <a href="dashboard.html">首页</a>
+                        <i class="fas fa-chevron-right"></i>
+                        <span>数据分析</span>
+                    </div>
+                </div>
+                
+                <div class="nav-right">
+                    <div class="nav-icon" title="消息通知">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">1</span>
+                    </div>
+                    <div class="nav-icon" title="全局搜索">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="nav-icon" title="刷新数据">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <div class="user-info">
+                        <div class="user-avatar">谢</div>
+                        <div class="user-name">谢东方</div>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 内容区域 -->
+            <div class="content-area">
+                <!-- 页面头部 -->
+                <div class="page-header">
+                    <div class="header-left">
+                        <h1>数据分析中心</h1>
+                        <p>深入分析呼叫数据，优化业务决策</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-file-export"></i>
+                            导出报告
+                        </button>
+                        <button class="btn btn-outline">
+                            <i class="fas fa-filter"></i>
+                            筛选条件
+                        </button>
+                        <button class="btn btn-outline">
+                            <i class="fas fa-cog"></i>
+                            分析设置
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 时间范围选择 -->
+                <div class="time-filter-section">
+                    <div class="time-filter">
+                        <label>时间范围：</label>
+                        <select id="timeRange">
+                            <option value="today">今日</option>
+                            <option value="week">本周</option>
+                            <option value="month" selected>本月</option>
+                            <option value="quarter">本季度</option>
+                            <option value="year">本年</option>
+                            <option value="custom">自定义</option>
+                        </select>
+                    </div>
+                    <div class="date-range">
+                        <input type="date" id="startDate" value="2025-11-01">
+                        <span>至</span>
+                        <input type="date" id="endDate" value="2025-11-13">
+                        <button class="btn btn-primary btn-sm">应用</button>
+                    </div>
+                </div>
+
+                <!-- 核心指标卡片 -->
+                <div class="row">
+                    <div class="col-3">
+                        <div class="metric-card">
+                            <div class="metric-value">12,847</div>
+                            <div class="metric-label">总呼叫量</div>
+                            <div class="metric-trend positive">
+                                <i class="fas fa-arrow-up"></i> 15.2%
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-3">
+                        <div class="metric-card">
+                            <div class="metric-value">68.9%</div>
+                            <div class="metric-label">平均接通率</div>
+                            <div class="metric-trend positive">
+                                <i class="fas fa-arrow-up"></i> 8.7%
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-3">
+                        <div class="metric-card">
+                            <div class="metric-value">3分52秒</div>
+                            <div class="metric-label">平均通话时长</div>
+                            <div class="metric-trend positive">
+                                <i class="fas fa-arrow-up"></i> 3.1%
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-3">
+                        <div class="metric-card">
+                            <div class="metric-value">16.3%</div>
+                            <div class="metric-label">转化率</div>
+                            <div class="metric-trend positive">
+                                <i class="fas fa-arrow-up"></i> 5.8%
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 图表区域 -->
+                <div class="row">
+                    <div class="col-2">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <i class="fas fa-chart-bar"></i>
+                                    呼叫量趋势
+                                </div>
+                                <div class="card-actions">
+                                    <button class="btn btn-outline btn-sm">详细数据</button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-placeholder">
+                                    <i class="fas fa-chart-line"></i>
+                                    <p>折线图展示区域</p>
+                                    <small>显示不同时间段的呼叫量变化趋势</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-2">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <i class="fas fa-chart-pie"></i>
+                                    任务类型分布
+                                </div>
+                                <div class="card-actions">
+                                    <button class="btn btn-outline btn-sm">详细数据</button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="chart-placeholder">
+                                    <i class="fas fa-chart-pie"></i>
+                                    <p>饼图展示区域</p>
+                                    <small>显示各类任务的比例分布</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 详细分析表格 -->
+                <div class="row">
+                    <div class="col">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <i class="fas fa-table"></i>
+                                    详细数据统计
+                                </div>
+                                <div class="card-actions">
+                                    <button class="btn btn-outline btn-sm">导出Excel</button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table analytics-table">
+                                        <thead>
+                                            <tr>
+                                                <th>日期</th>
+                                                <th>呼叫量</th>
+                                                <th>接通率</th>
+                                                <th>通话时长</th>
+                                                <th>转化率</th>
+                                                <th>成功数</th>
+                                                <th>失败数</th>
+                                                <th>操作</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>2025-11-13</td>
+                                                <td>1,258</td>
+                                                <td>68.5%</td>
+                                                <td>3分42秒</td>
+                                                <td>15.2%</td>
+                                                <td>861</td>
+                                                <td>397</td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-outline">查看详情</button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>2025-11-12</td>
+                                                <td>1,187</td>
+                                                <td>67.8%</td>
+                                                <td>3分38秒</td>
+                                                <td>14.9%</td>
+                                                <td>805</td>
+                                                <td>382</td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-outline">查看详情</button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>2025-11-11</td>
+                                                <td>1,345</td>
+                                                <td>69.2%</td>
+                                                <td>3分55秒</td>
+                                                <td>16.1%</td>
+                                                <td>930</td>
+                                                <td>415</td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-outline">查看详情</button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>2025-11-10</td>
+                                                <td>1,092</td>
+                                                <td>65.7%</td>
+                                                <td>3分28秒</td>
+                                                <td>13.8%</td>
+                                                <td>718</td>
+                                                <td>374</td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-outline">查看详情</button>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>2025-11-09</td>
+                                                <td>987</td>
+                                                <td>64.3%</td>
+                                                <td>3分22秒</td>
+                                                <td>12.9%</td>
+                                                <td>635</td>
+                                                <td>352</td>
+                                                <td>
+                                                    <button class="btn btn-sm btn-outline">查看详情</button>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Agent性能分析 -->
+                <div class="row">
+                    <div class="col">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <i class="fas fa-trophy"></i>
+                                    Agent性能排行榜
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="ranking-list">
+                                    <div class="ranking-item">
+                                        <div class="rank-number">1</div>
+                                        <div class="agent-info">
+                                            <div class="agent-avatar">张</div>
+                                            <div class="agent-details">
+                                                <div class="agent-name">张经理</div>
+                                                <div class="agent-stats">
+                                                    <span>接通率: 85.2%</span>
+                                                    <span>转化率: 21.8%</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="performance-score">96.5</div>
+                                    </div>
+                                    
+                                    <div class="ranking-item">
+                                        <div class="rank-number">2</div>
+                                        <div class="agent-info">
+                                            <div class="agent-avatar">王</div>
+                                            <div class="agent-details">
+                                                <div class="agent-name">王顾问</div>
+                                                <div class="agent-stats">
+                                                    <span>接通率: 79.6%</span>
+                                                    <span>转化率: 18.3%</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="performance-score">89.2</div>
+                                    </div>
+                                    
+                                    <div class="ranking-item">
+                                        <div class="rank-number">3</div>
+                                        <div class="agent-info">
+                                            <div class="agent-avatar">李</div>
+                                            <div class="agent-details">
+                                                <div class="agent-name">李专员</div>
+                                                <div class="agent-stats">
+                                                    <span>接通率: 75.1%</span>
+                                                    <span>转化率: 16.7%</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="performance-score">83.5</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/analytics.js"></script>
+</body>
+</html>

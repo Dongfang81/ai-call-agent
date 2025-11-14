@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI呼叫智能体平台</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/login.css">
+    <link rel="stylesheet" href="styles/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-header">
+            <h1><i class="fas fa-robot"></i> AI呼叫智能体平台</h1>
+            <p>下一代智能通信解决方案</p>
+        </div>
+        
+        <div class="login-form">
+            <div class="form-header">
+                <h2>账号登录</h2>
+            </div>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">邮箱/手机号</label>
+                    <input type="text" id="username" name="username" placeholder="请输入邮箱或手机号" required>
+                    <i class="fas fa-user form-icon"></i>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">密码</label>
+                    <input type="password" id="password" name="password" placeholder="请输入密码" required>
+                    <i class="fas fa-lock form-icon"></i>
+                </div>
+                
+                <div class="form-options">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="rememberMe">
+                        <span class="checkmark"></span>
+                        记住我
+                    </label>
+                    <a href="#" class="forgot-password">忘记密码？</a>
+                </div>
+                
+                <button type="submit" class="login-btn">
+                    <i class="fas fa-sign-in-alt"></i>
+                    登录
+                </button>
+            </form>
+            
+            <div class="register-link">
+                <span>还没有账号？</span>
+                <a href="#" class="register-btn">立即注册</a>
+            </div>
+        </div>
+        
+        <div class="login-footer">
+            <div class="version-info">
+                <span>企业版</span> | <span>专业版</span> | <span>基础版</span>
+            </div>
+            <div class="copyright">
+                © 2025 AI呼叫智能体. 保留所有权利.
+            </div>
+        </div>
+    </div>
+
+    <script src="js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>帮助中心 - AI呼叫智能体平台</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/help.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 侧边栏 -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-robot"></i> <span>AI呼叫智能体</span></h2>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>首页</span>
+                </a>
+                <a href="agents.html" class="nav-item">
+                    <i class="fas fa-user-robot"></i>
+                    <span>Agent管理</span>
+                </a>
+                <a href="tasks.html" class="nav-item">
+                    <i class="fas fa-phone"></i>
+                    <span>外呼任务</span>
+                </a>
+                <a href="monitor.html" class="nav-item">
+                    <i class="fas fa-headphones"></i>
+                    <span>实时监听</span>
+                </a>
+                <a href="review.html" class="nav-item">
+                    <i class="fas fa-history"></i>
+                    <span>呼叫回顾</span>
+                </a>
+                <a href="analytics.html" class="nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>数据分析</span>
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    <span>系统设置</span>
+                </a>
+                <a href="help.html" class="nav-item active">
+                    <i class="fas fa-question-circle"></i>
+                    <span>帮助中心</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- 主内容区域 -->
+        <div class="main-content">
+            <!-- 顶部导航栏 -->
+            <div class="top-navbar">
+                <div class="nav-left">
+                    <div class="nav-title">帮助中心</div>
+                    <div class="breadcrumb">
+                        <a href="dashboard.html">首页</a>
+                        <i class="fas fa-chevron-right"></i>
+                        <span>帮助中心</span>
+                    </div>
+                </div>
+                
+                <div class="nav-right">
+                    <div class="nav-icon" title="消息通知">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">0</span>
+                    </div>
+                    <div class="nav-icon" title="全局搜索">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="nav-icon" title="刷新数据">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <div class="user-info">
+                        <div class="user-avatar">谢</div>
+                        <div class="user-name">谢东方</div>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 内容区域 -->
+            <div class="content-area">
+                <!-- 页面头部 -->
+                <div class="page-header">
+                    <div class="header-left">
+                        <h1>帮助中心</h1>
+                        <p>AI呼叫智能体平台使用指南和问题解答</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-primary">
+                            <i class="fas fa-book"></i>
+                            用户手册
+                        </button>
+                        <button class="btn btn-outline">
+                            <i class="fas fa-headset"></i>
+                            联系客服
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 搜索区域 -->
+                <div class="search-section">
+                    <div class="search-box-large">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="输入您的问题或关键词..." class="search-input-large">
+                        <button class="btn btn-primary">搜索</button>
+                    </div>
+                    <div class="popular-searches">
+                        <span>热门搜索：</span>
+                        <a href="#agent-create">如何创建Agent</a>
+                        <a href="#task-setup">外呼任务设置</a>
+                        <a href="#api-integration">API接入</a>
+                        <a href="#performance">性能优化</a>
+                    </div>
+                </div>
+
+                <!-- 帮助分类 -->
+                <div class="help-categories">
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-user-robot"></i>
+                        </div>
+                        <h3>Agent管理</h3>
+                        <p>学习如何创建、配置和管理AI呼叫智能体</p>
+                        <ul class="help-links">
+                            <li><a href="#agent-create">创建新的Agent</a></li>
+                            <li><a href="#agent-config">Agent配置优化</a></li>
+                            <li><a href="#agent-training">Agent训练指南</a></li>
+                        </ul>
+                        <button class="btn btn-outline">查看更多</button>
+                    </div>
+                    
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-phone-volume"></i>
+                        </div>
+                        <h3>外呼任务</h3>
+                        <p>了解如何设置和管理自动化外呼任务</p>
+                        <ul class="help-links">
+                            <li><a href="#task-setup">任务设置指南</a></li>
+                            <li><a href="#task-monitoring">任务监控方法</a></li>
+                            <li><a href="#task-optimization">性能优化建议</a></li>
+                        </ul>
+                        <button class="btn btn-outline">查看更多</button>
+                    </div>
+                    
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>数据分析</h3>
+                        <p>掌握数据分析工具和报告生成方法</p>
+                        <ul class="help-links">
+                            <li><a href="#data-analysis">数据分析指南</a></li>
+                            <li><a href="#report-generation">报告生成教程</a></li>
+                            <li><a href="#performance-metrics">关键指标解读</a></li>
+                        </ul>
+                        <button class="btn btn-outline">查看更多</button>
+                    </div>
+                    
+                    <div class="category-card">
+                        <div class="category-icon">
+                            <i class="fas fa-cog"></i>
+                        </div>
+                        <h3>系统设置</h3>
+                        <p>学习系统配置和管理功能</p>
+                        <ul class="help-links">
+                            <li><a href="#system-config">系统配置指南</a></li>
+                            <li><a href="#user-management">用户管理说明</a></li>
+                            <li><a href="#api-settings">API配置教程</a></li>
+                        </ul>
+                        <button class="btn btn-outline">查看更多</button>
+                    </div>
+                </div>
+
+                <!-- 常见问题 -->
+                <div class="faq-section">
+                    <h2>常见问题</h2>
+                    <div class="faq-list">
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>如何快速创建第一个AI Agent？</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>创建AI Agent的步骤：1. 进入Agent管理页面 2. 点击"新建Agent"按钮 3. 填写基本信息 4. 配置声音和技能 5. 完成创建。详细步骤请参考<a href="#agent-create-guide">创建指南</a>。</p>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>外呼任务的最佳执行时间是什么时候？</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>最佳执行时间因目标客户群体而异：工作日（上午9-11点，下午2-5点）通常接通率较高，周末则适合客户回访类任务。建议根据客户画像制定具体的时间策略。</p>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>如何提高通话质量？</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>提高通话质量的方法：1. 优化Agent的语音配置 2. 提供完善的知识库 3. 定期进行对话训练 4. 监控通话质量指标 5. 根据反馈持续优化。</p>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>系统支持哪些数据导出格式？</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>系统支持多种数据导出格式：Excel (.xlsx)、CSV (.csv)、PDF (.pdf) 格式。您可以在数据分析页面选择导出格式，并根据需要自定义导出内容。</p>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>如何集成系统API到我的应用程序？</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </div>
+                            <div class="faq-answer">
+                                <p>API集成步骤：1. 在系统设置中生成API密钥 2. 查看API文档了解接口规范 3. 使用支持的语言SDK进行集成 4. 测试接口调用 5. 上线运行。详细文档请参考<a href="#api-docs">API文档</a>。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 联系支持 -->
+                <div class="contact-section">
+                    <div class="contact-card">
+                        <h3>需要更多帮助？</h3>
+                        <p>我们的技术支持团队随时为您服务</p>
+                        <div class="contact-methods">
+                            <div class="contact-method">
+                                <i class="fas fa-headset"></i>
+                                <div>
+                                    <h4>在线客服</h4>
+                                    <p>周一至周五 9:00-18:00</p>
+                                    <button class="btn btn-primary btn-sm">立即联系</button>
+                                </div>
+                            </div>
+                            <div class="contact-method">
+                                <i class="fas fa-envelope"></i>
+                                <div>
+                                    <h4>邮件支持</h4>
+                                    <p>support@aicallplatform.com</p>
+                                    <button class="btn btn-outline btn-sm">发送邮件</button>
+                                </div>
+                            </div>
+                            <div class="contact-method">
+                                <i class="fas fa-file-alt"></i>
+                                <div>
+                                    <h4>文档中心</h4>
+                                    <p>完整的用户手册和技术文档</p>
+                                    <button class="btn btn-outline btn-sm">查看文档</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/help.js"></script>
+</body>
+</html>

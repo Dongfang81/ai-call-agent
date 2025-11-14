@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>呼叫回顾 - AI呼叫智能体平台</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/review.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 侧边栏 -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-robot"></i> <span>AI呼叫智能体</span></h2>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>首页</span>
+                </a>
+                <a href="agents.html" class="nav-item">
+                    <i class="fas fa-user-robot"></i>
+                    <span>Agent管理</span>
+                </a>
+                <a href="tasks.html" class="nav-item">
+                    <i class="fas fa-phone"></i>
+                    <span>外呼任务</span>
+                </a>
+                <a href="monitor.html" class="nav-item">
+                    <i class="fas fa-headphones"></i>
+                    <span>实时监听</span>
+                </a>
+                <a href="review.html" class="nav-item active">
+                    <i class="fas fa-history"></i>
+                    <span>呼叫回顾</span>
+                </a>
+                <a href="analytics.html" class="nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>数据分析</span>
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    <span>系统设置</span>
+                </a>
+                <a href="help.html" class="nav-item">
+                    <i class="fas fa-question-circle"></i>
+                    <span>帮助中心</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- 主内容区域 -->
+        <div class="main-content">
+            <!-- 顶部导航栏 -->
+            <div class="top-navbar">
+                <div class="nav-left">
+                    <div class="nav-title">呼叫回顾中心</div>
+                    <div class="breadcrumb">
+                        <a href="dashboard.html">首页</a>
+                        <i class="fas fa-chevron-right"></i>
+                        <span>呼叫回顾</span>
+                    </div>
+                </div>
+                
+                <div class="nav-right">
+                    <div class="nav-icon" title="消息通知">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">12</span>
+                    </div>
+                    <div class="nav-icon" title="全局搜索">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="nav-icon" title="刷新数据">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <div class="user-info">
+                        <div class="user-avatar">谢</div>
+                        <div class="user-name">谢东方</div>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 内容区域 -->
+            <div class="content-area">
+                <!-- 页面头部 -->
+                <div class="page-header">
+                    <div class="header-left">
+                        <h1>呼叫回顾中心</h1>
+                        <p>回顾已完成的通话录音，进行质量评估和分析</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-outline" id="exportReport">
+                            <i class="fas fa-download"></i>
+                            导出报告
+                        </button>
+                        <button class="btn btn-primary" id="batchReview">
+                            <i class="fas fa-tasks"></i>
+                            批量评估
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 筛选条件 -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <i class="fas fa-filter"></i>
+                            筛选条件
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="filter-controls">
+                            <div class="filter-row">
+                                <div class="filter-group">
+                                    <label>时间范围：</label>
+                                    <select id="timeRange" class="form-control">
+                                        <option value="today">今日</option>
+                                        <option value="yesterday">昨日</option>
+                                        <option value="week">本周</option>
+                                        <option value="month">本月</option>
+                                        <option value="custom">自定义</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="filter-group">
+                                    <label>Agent：</label>
+                                    <select id="agentFilter" class="form-control">
+                                        <option value="">全部Agent</option>
+                                        <option value="A10001">张经理</option>
+                                        <option value="A10002">李专员</option>
+                                        <option value="A10003">王顾问</option>
+                                        <option value="A10004">陈客服</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="filter-group">
+                                    <label>通话状态：</label>
+                                    <select id="callStatus" class="form-control">
+                                        <option value="">全部状态</option>
+                                        <option value="success">成功</option>
+                                        <option value="failed">失败</option>
+                                        <option value="takeover">接管</option>
+                                        <option value="timeout">超时</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="filter-group">
+                                    <label>评估状态：</label>
+                                    <select id="reviewStatus" class="form-control">
+                                        <option value="">全部</option>
+                                        <option value="pending">待评估</option>
+                                        <option value="reviewed">已评估</option>
+                                        <option value="flagged">已标记</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="filter-row">
+                                <div class="filter-group">
+                                    <label>通话时长：</label>
+                                    <select id="durationRange" class="form-control">
+                                        <option value="">全部时长</option>
+                                        <option value="short">短于1分钟</option>
+                                        <option value="medium">1-3分钟</option>
+                                        <option value="long">3-10分钟</option>
+                                        <option value="very-long">超过10分钟</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="filter-group">
+                                    <label>关键词：</label>
+                                    <input type="text" id="keywordFilter" class="form-control" placeholder="输入关键词搜索">
+                                </div>
+                                
+                                <div class="filter-actions">
+                                    <button class="btn btn-outline" id="resetFilters">
+                                        重置条件
+                                    </button>
+                                    <button class="btn btn-primary" id="applyFilters">
+                                        应用筛选
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 通话统计概览 -->
+                <div class="row">
+                    <div class="col-3">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-value" id="totalCalls">1,245</div>
+                                <div class="stat-label">总通话数</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-3">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-value" id="avgDuration">3:45</div>
+                                <div class="stat-label">平均时长</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-3">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-value" id="avgScore">4.2</div>
+                                <div class="stat-label">平均评分</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-3">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-user-edit"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-value" id="takeoverCount">15</div>
+                                <div class="stat-label">接管次数</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 通话记录列表 -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <i class="fas fa-list"></i>
+                            通话记录列表
+                        </div>
+                        <div class="card-actions">
+                            <span class="total-count">
+                                共 <span id="callRecordsCount">0</span> 条记录
+                            </span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table call-records-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 40px;">
+                                            <input type="checkbox" class="select-all">
+                                        </th>
+                                        <th style="width: 120px;">通话ID</th>
+                                        <th style="width: 100px;">客户</th>
+                                        <th style="width: 100px;">Agent</th>
+                                        <th style="width: 100px;">通话时长</th>
+                                        <th style="width: 100px;">通话状态</th>
+                                        <th style="width: 100px;">评估状态</th>
+                                        <th style="width: 120px;">通话时间</th>
+                                        <th style="width: 120px;">操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="callRecordsBody">
+                                    <!-- 动态生成的通话记录 -->
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- 分页 -->
+                        <div class="pagination">
+                            <div class="pagination-info">
+                                显示 1-10 条，共 1,245 条记录
+                            </div>
+                            <div class="pagination-controls">
+                                <button class="btn btn-outline btn-sm" disabled>
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                                <button class="btn btn-primary btn-sm">1</button>
+                                <button class="btn btn-outline btn-sm">2</button>
+                                <button class="btn btn-outline btn-sm">3</button>
+                                <span class="pagination-ellipsis">...</span>
+                                <button class="btn btn-outline btn-sm">125</button>
+                                <button class="btn btn-outline btn-sm">
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 通话详情面板 -->
+                <div class="row" id="callDetailPanel" style="display: none;">
+                    <div class="col">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <i class="fas fa-info-circle"></i>
+                                    通话详情
+                                </div>
+                                <div class="card-actions">
+                                    <button class="btn btn-outline btn-sm" id="closeDetail">
+                                        <i class="fas fa-times"></i>
+                                        关闭
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="call-detail-review">
+                                    <!-- 基本信息 -->
+                                    <div class="detail-section">
+                                        <h4>基本信息</h4>
+                                        <div class="info-grid">
+                                            <div class="info-item">
+                                                <span class="info-label">通话ID：</span>
+                                                <span class="info-value" id="detailCallId">C20251113123456</span>
+                                            </div>
+                                            <div class="info-item">
+                                                <span class="info-label">客户信息：</span>
+                                                <span class="info-value" id="detailCustomer">张先生 (138****1234)</span>
+                                            </div>
+                                            <div class="info-item">
+                                                <span class="info-label">Agent：</span>
+                                                <span class="info-value" id="detailAgent">张经理 (金融Agent)</span>
+                                            </div>
+                                            <div class="info-item">
+                                                <span class="info-label">通话时间：</span>
+                                                <span class="info-value" id="detailTime">2025-11-13 14:30:25</span>
+                                            </div>
+                                            <div class="info-item">
+                                                <span class="info-label">通话时长：</span>
+                                                <span class="info-value" id="detailDuration">03:45</span>
+                                            </div>
+                                            <div class="info-item">
+                                                <span class="info-label">通话状态：</span>
+                                                <span class="info-value" id="detailStatus">成功</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- 对话内容回放 -->
+                                    <div class="detail-section">
+                                        <h4>对话内容回放</h4>
+                                        <div class="conversation-review">
+                                            <div class="audio-player">
+                                                <audio controls id="callAudioPlayer">
+                                                    <source src="#" type="audio/mpeg">
+                                                    您的浏览器不支持音频播放
+                                                </audio>
+                                                <div class="audio-controls">
+                                                    <button class="btn btn-sm btn-outline" id="playPause">
+                                                        <i class="fas fa-play"></i>
+                                                        播放/暂停
+                                                    </button>
+                                                    <button class="btn btn-sm btn-outline" id="speedControl">
+                                                        1.0x
+                                                    </button>
+                                                    <button class="btn btn-sm btn-outline" id="downloadAudio">
+                                                        <i class="fas fa-download"></i>
+                                                        下载录音
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="transcription-panel">
+                                                <div class="transcription-header">
+                                                    <h5>文字转录</h5>
+                                                    <div class="transcription-actions">
+                                                        <button class="btn btn-sm btn-outline" id="toggleTranscription">
+                                                            <i class="fas fa-eye"></i>
+                                                            显示/隐藏
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                                <div class="transcription-content" id="transcriptionContent">
+                                                    <!-- 转录内容将在这里显示 -->
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- 通话质量评估 -->
+                                    <div class="detail-section">
+                                        <h4>通话质量评估</h4>
+                                        <div class="quality-assessment">
+                                            <div class="assessment-criteria">
+                                                <div class="criterion">
+                                                    <span class="criterion-label">专业度：</span>
+                                                    <div class="rating-stars" data-criterion="professionalism">
+                                                        <i class="fas fa-star" data-rating="1"></i>
+                                                        <i class="fas fa-star" data-rating="2"></i>
+                                                        <i class="fas fa-star" data-rating="3"></i>
+                                                        <i class="fas fa-star" data-rating="4"></i>
+                                                        <i class="fas fa-star" data-rating="5"></i>
+                                                    </div>
+                                                    <span class="rating-text">4.2</span>
+                                                </div>
+                                                <div class="criterion">
+                                                    <span class="criterion-label">情感表达：</span>
+                                                    <div class="rating-stars" data-criterion="emotion">
+                                                        <i class="fas fa-star" data-rating="1"></i>
+                                                        <i class="fas fa-star" data-rating="2"></i>
+                                                        <i class="fas fa-star" data-rating="3"></i>
+                                                        <i class="fas fa-star" data-rating="4"></i>
+                                                        <i class="fas fa-star" data-rating="5"></i>
+                                                    </div>
+                                                    <span class="rating-text">3.8</span>
+                                                </div>
+                                                <div class="criterion">
+                                                    <span class="criterion-label">问题解决：</span>
+                                                    <div class="rating-stars" data-criterion="problem-solving">
+                                                        <i class="fas fa-star" data-rating="1"></i>
+                                                        <i class="fas fa-star" data-rating="2"></i>
+                                                        <i class="fas fa-star" data-rating="3"></i>
+                                                        <i class="fas fa-star" data-rating="4"></i>
+                                                        <i class="fas fa-star" data-rating="5"></i>
+                                                    </div>
+                                                    <span class="rating-text">4.5</span>
+                                                </div>
+                                                <div class="criterion">
+                                                    <span class="criterion-label">响应速度：</span>
+                                                    <div class="rating-stars" data-criterion="response-time">
+                                                        <i class="fas fa-star" data-rating="1"></i>
+                                                        <i class="fas fa-star" data-rating="2"></i>
+                                                        <i class="fas fa-star" data-rating="3"></i>
+                                                        <i class="fas fa-star" data-rating="4"></i>
+                                                        <i class="fas fa-star" data-rating="5"></i>
+                                                    </div>
+                                                    <span class="rating-text">4.0</span>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="assessment-notes">
+                                                <label for="assessmentNotes">评估备注：</label>
+                                                <textarea id="assessmentNotes" class="form-control" rows="3" placeholder="请输入评估意见和备注..."></textarea>
+                                            </div>
+                                            
+                                            <div class="assessment-actions">
+                                                <button class="btn btn-outline" id="saveAssessment">
+                                                    <i class="fas fa-save"></i>
+                                                    保存评估
+                                                </button>
+                                                <button class="btn btn-primary" id="submitAssessment">
+                                                    <i class="fas fa-check"></i>
+                                                    提交评估
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- 通话分析数据 -->
+                                    <div class="detail-section">
+                                        <h4>通话分析数据</h4>
+                                        <div class="call-analytics">
+                                            <div class="analytics-grid">
+                                                <div class="analytics-item">
+                                                    <div class="analytics-label">情绪变化</div>
+                                                    <div class="analytics-value">
+                                                        <div class="sentiment-chart">
+                                                            <!-- 情绪变化图表将在这里显示 -->
+                                                            <div class="chart-placeholder">情绪变化趋势图</div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="analytics-item">
+                                                    <div class="analytics-label">语速分析</div>
+                                                    <div class="analytics-value">
+                                                        <div class="speed-stats">
+                                                            <div class="speed-item">
+                                                                <span>Agent语速：</span>
+                                                                <span>120字/分钟</span>
+                                                            </div>
+                                                            <div class="speed-item">
+                                                                <span>客户语速：</span>
+                                                                <span>150字/分钟</span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="analytics-item">
+                                                    <div class="analytics-label">关键词提取</div>
+                                                    <div class="analytics-value">
+                                                        <div class="keywords-list">
+                                                            <span class="keyword">产品咨询</span>
+                                                            <span class="keyword">价格优惠</span>
+                                                            <span class="keyword">售后保障</span>
+                                                            <span class="keyword">服务评价</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="analytics-item">
+                                                    <div class="analytics-label">沉默时间</div>
+                                                    <div class="analytics-value">
+                                                        <div class="silence-stats">
+                                                            <span>总沉默时间：12秒</span>
+                                                            <span>最长沉默：8秒</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 批量评估模态框 -->
+    <div id="batchReviewModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>批量评估通话记录</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>已选择 <span id="selectedCount">0</span> 条通话记录进行批量评估</p>
+                <div class="batch-options">
+                    <label>评估模板：</label>
+                    <select id="batchTemplate" class="form-control">
+                        <option value="standard">标准评估模板</option>
+                        <option value="quick">快速评估模板</option>
+                        <option value="detailed">详细评估模板</option>
+                    </select>
+                </div>
+                <div class="batch-preview">
+                    <h4>选中的通话记录：</h4>
+                    <div id="batchPreviewList">
+                        <!-- 选中的通话记录预览 -->
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancelBatch">取消</button>
+                <button class="btn btn-primary" id="startBatchReview">开始批量评估</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/review.js"></script>
+</body>
+</html>

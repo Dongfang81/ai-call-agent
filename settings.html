@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>系统设置 - AI呼叫智能体平台</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/settings.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 侧边栏 -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-robot"></i> <span>AI呼叫智能体</span></h2>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>首页</span>
+                </a>
+                <a href="agents.html" class="nav-item">
+                    <i class="fas fa-user-robot"></i>
+                    <span>Agent管理</span>
+                </a>
+                <a href="tasks.html" class="nav-item">
+                    <i class="fas fa-phone"></i>
+                    <span>外呼任务</span>
+                </a>
+                <a href="monitor.html" class="nav-item">
+                    <i class="fas fa-headphones"></i>
+                    <span>实时监听</span>
+                </a>
+                <a href="review.html" class="nav-item">
+                    <i class="fas fa-history"></i>
+                    <span>呼叫回顾</span>
+                </a>
+                <a href="analytics.html" class="nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>数据分析</span>
+                </a>
+                <a href="settings.html" class="nav-item active">
+                    <i class="fas fa-cog"></i>
+                    <span>系统设置</span>
+                </a>
+                <a href="help.html" class="nav-item">
+                    <i class="fas fa-question-circle"></i>
+                    <span>帮助中心</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- 主内容区域 -->
+        <div class="main-content">
+            <!-- 顶部导航栏 -->
+            <div class="top-navbar">
+                <div class="nav-left">
+                    <div class="nav-title">系统设置</div>
+                    <div class="breadcrumb">
+                        <a href="dashboard.html">首页</a>
+                        <i class="fas fa-chevron-right"></i>
+                        <span>系统设置</span>
+                    </div>
+                </div>
+                
+                <div class="nav-right">
+                    <div class="nav-icon" title="消息通知">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">2</span>
+                    </div>
+                    <div class="nav-icon" title="全局搜索">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="nav-icon" title="刷新数据">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <div class="user-info">
+                        <div class="user-avatar">谢</div>
+                        <div class="user-name">谢东方</div>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 内容区域 -->
+            <div class="content-area">
+                <!-- 页面头部 -->
+                <div class="page-header">
+                    <div class="header-left">
+                        <h1>系统设置中心</h1>
+                        <p>配置系统参数，管理用户权限和系统功能</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-primary" id="saveSettings">
+                            <i class="fas fa-save"></i>
+                            保存设置
+                        </button>
+                        <button class="btn btn-outline">
+                            <i class="fas fa-redo"></i>
+                            恢复默认
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 设置菜单 -->
+                <div class="settings-menu">
+                    <div class="menu-item active" data-target="general">
+                        <i class="fas fa-cog"></i>
+                        <span>常规设置</span>
+                    </div>
+                    <div class="menu-item" data-target="users">
+                        <i class="fas fa-users"></i>
+                        <span>用户管理</span>
+                    </div>
+                    <div class="menu-item" data-target="notifications">
+                        <i class="fas fa-bell"></i>
+                        <span>通知设置</span>
+                    </div>
+                    <div class="menu-item" data-target="security">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>安全设置</span>
+                    </div>
+                    <div class="menu-item" data-target="api">
+                        <i class="fas fa-code"></i>
+                        <span>API配置</span>
+                    </div>
+                    <div class="menu-item" data-target="backup">
+                        <i class="fas fa-database"></i>
+                        <span>数据备份</span>
+                    </div>
+                </div>
+
+                <!-- 设置内容区域 -->
+                <div class="settings-content">
+                    <!-- 常规设置 -->
+                    <div class="settings-section active" id="general">
+                        <div class="section-header">
+                            <h2><i class="fas fa-cog"></i> 常规设置</h2>
+                            <p>配置系统基础信息和运行参数</p>
+                        </div>
+                        
+                        <div class="settings-form">
+                            <div class="form-group">
+                                <label for="systemName">系统名称</label>
+                                <input type="text" id="systemName" class="form-control" value="AI呼叫智能体平台">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="systemLanguage">系统语言</label>
+                                <select id="systemLanguage" class="form-control">
+                                    <option value="zh-CN" selected>简体中文</option>
+                                    <option value="en-US">English</option>
+                                    <option value="ja-JP">日本語</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="timezone">时区设置</label>
+                                <select id="timezone" class="form-control">
+                                    <option value="Asia/Shanghai" selected>Asia/Shanghai (UTC+8)</option>
+                                    <option value="America/New_York">America/New_York (UTC-5)</option>
+                                    <option value="Europe/London">Europe/London (UTC+0)</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="dateFormat">日期格式</label>
+                                <select id="dateFormat" class="form-control">
+                                    <option value="YYYY-MM-DD" selected>2025-11-13</option>
+                                    <option value="DD/MM/YYYY">13/11/2025</option>
+                                    <option value="MM/DD/YYYY">11/13/2025</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="autoSave" checked>
+                                    <span class="checkbox-label">自动保存设置</span>
+                                </label>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="notifications" checked>
+                                    <span class="checkbox-label">启用桌面通知</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 用户管理 -->
+                    <div class="settings-section" id="users">
+                        <div class="section-header">
+                            <h2><i class="fas fa-users"></i> 用户管理</h2>
+                            <p>管理系统用户和权限设置</p>
+                        </div>
+                        
+                        <div class="user-list">
+                            <div class="user-card">
+                                <div class="user-info">
+                                    <div class="user-avatar">谢</div>
+                                    <div class="user-details">
+                                        <div class="user-name">谢东方</div>
+                                        <div class="user-email">xiedongfang@example.com</div>
+                                    </div>
+                                </div>
+                                <div class="user-role">
+                                    <span class="role-badge admin">管理员</span>
+                                </div>
+                                <div class="user-actions">
+                                    <button class="btn btn-sm btn-outline">编辑</button>
+                                    <button class="btn btn-sm btn-outline">重置密码</button>
+                                </div>
+                            </div>
+                            
+                            <div class="user-card">
+                                <div class="user-info">
+                                    <div class="user-avatar">张</div>
+                                    <div class="user-details">
+                                        <div class="user-name">张三</div>
+                                        <div class="user-email">zhangsan@example.com</div>
+                                    </div>
+                                </div>
+                                <div class="user-role">
+                                    <span class="role-badge operator">操作员</span>
+                                </div>
+                                <div class="user-actions">
+                                    <button class="btn btn-sm btn-outline">编辑</button>
+                                    <button class="btn btn-sm btn-outline">重置密码</button>
+                                </div>
+                            </div>
+                            
+                            <div class="user-card">
+                                <div class="user-info">
+                                    <div class="user-avatar">李</div>
+                                    <div class="user-details">
+                                        <div class="user-name">李四</div>
+                                        <div class="user-email">lisi@example.com</div>
+                                    </div>
+                                </div>
+                                <div class="user-role">
+                                    <span class="role-badge viewer">查看者</span>
+                                </div>
+                                <div class="user-actions">
+                                    <button class="btn btn-sm btn-outline">编辑</button>
+                                    <button class="btn btn-sm btn-outline">重置密码</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="add-user-section">
+                            <button class="btn btn-primary">
+                                <i class="fas fa-plus"></i>
+                                添加新用户
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 通知设置 -->
+                    <div class="settings-section" id="notifications">
+                        <div class="section-header">
+                            <h2><i class="fas fa-bell"></i> 通知设置</h2>
+                            <p>配置系统通知和提醒规则</p>
+                        </div>
+                        
+                        <div class="notification-settings">
+                            <div class="notification-group">
+                                <h3>任务通知</h3>
+                                <div class="notification-item">
+                                    <label>
+                                        <input type="checkbox" id="taskStart" checked>
+                                        <span class="checkbox-label">任务开始通知</span>
+                                    </label>
+                                    <span class="notification-desc">任务开始执行时发送通知</span>
+                                </div>
+                                <div class="notification-item">
+                                    <label>
+                                        <input type="checkbox" id="taskComplete" checked>
+                                        <span class="checkbox-label">任务完成通知</span>
+                                    </label>
+                                    <span class="notification-desc">任务完成时发送通知</span>
+                                </div>
+                                <div class="notification-item">
+                                    <label>
+                                        <input type="checkbox" id="taskError">
+                                        <span class="checkbox-label">任务错误通知</span>
+                                    </label>
+                                    <span class="notification-desc">任务执行错误时发送通知</span>
+                                </div>
+                            </div>
+                            
+                            <div class="notification-group">
+                                <h3>Agent通知</h3>
+                                <div class="notification-item">
+                                    <label>
+                                        <input type="checkbox" id="agentOffline">
+                                        <span class="checkbox-label">Agent离线通知</span>
+                                    </label>
+                                    <span class="notification-desc">Agent离线时发送通知</span>
+                                </div>
+                                <div class="notification-item">
+                                    <label>
+                                        <input type="checkbox" id="agentPerformance" checked>
+                                        <span class="checkbox-label">性能异常通知</span>
+                                    </label>
+                                    <span class="notification-desc">Agent性能异常时发送通知</span>
+                                </div>
+                            </div>
+                            
+                            <div class="notification-group">
+                                <h3>系统通知</h3>
+                                <div class="notification-item">
+                                    <label>
+                                        <input type="checkbox" id="systemUpdate" checked>
+                                        <span class="checkbox-label">系统更新通知</span>
+                                    </label>
+                                    <span class="notification-desc">系统有更新时发送通知</span>
+                                </div>
+                                <div class="notification-item">
+                                    <label>
+                                        <input type="checkbox" id="securityAlert" checked>
+                                        <span class="checkbox-label">安全警报通知</span>
+                                    </label>
+                                    <span class="notification-desc">检测到安全问题时发送通知</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 安全设置 -->
+                    <div class="settings-section" id="security">
+                        <div class="section-header">
+                            <h2><i class="fas fa-shield-alt"></i> 安全设置</h2>
+                            <p>配置系统安全策略和访问控制</p>
+                        </div>
+                        
+                        <div class="security-settings">
+                            <div class="form-group">
+                                <label for="passwordPolicy">密码策略</label>
+                                <select id="passwordPolicy" class="form-control">
+                                    <option value="low">低强度（6位以上）</option>
+                                    <option value="medium" selected>中强度（8位以上，包含字母数字）</option>
+                                    <option value="high">高强度（10位以上，包含大小写字母、数字、特殊字符）</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="sessionTimeout">会话超时时间</label>
+                                <select id="sessionTimeout" class="form-control">
+                                    <option value="30">30分钟</option>
+                                    <option value="60" selected>1小时</option>
+                                    <option value="120">2小时</option>
+                                    <option value="240">4小时</option>
+                                    <option value="0">永不超时</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="twoFactorAuth">
+                                    <span class="checkbox-label">启用双因素认证</span>
+                                </label>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label>
+                                    <input type="checkbox" id="ipWhitelist" checked>
+                                    <span class="checkbox-label">启用IP白名单</span>
+                                </label>
+                                <div class="form-text">只允许指定IP地址访问系统</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="loginAttempts">最大登录尝试次数</label>
+                                <input type="number" id="loginAttempts" class="form-control" value="5" min="1" max="10">
+                                <div class="form-text">超过次数后账户将被锁定30分钟</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- API配置 -->
+                    <div class="settings-section" id="api">
+                        <div class="section-header">
+                            <h2><i class="fas fa-code"></i> API配置</h2>
+                            <p>管理系统API接口和密钥配置</p>
+                        </div>
+                        
+                        <div class="api-settings">
+                            <div class="api-key-card">
+                                <div class="api-key-header">
+                                    <h4>主API密钥</h4>
+                                    <span class="api-status active">已启用</span>
+                                </div>
+                                <div class="api-key-value">
+                                    <code>api_key_placeholder_secure_use_real_key_in_production（已隐藏）</code>
+                                    <button class="btn btn-sm btn-outline">显示</button>
+                                    <button class="btn btn-sm btn-outline">重新生成</button>
+                                </div>
+                                <div class="api-key-info">
+                                    <span>创建时间：2025-10-15</span>
+                                    <span>最后使用：2025-11-12</span>
+                                </div>
+                            </div>
+                            
+                            <div class="api-configuration">
+                                <div class="form-group">
+                                    <label for="apiRateLimit">API调用频率限制</label>
+                                    <select id="apiRateLimit" class="form-control">
+                                        <option value="1000">1000次/分钟</option>
+                                        <option value="5000" selected>5000次/分钟</option>
+                                        <option value="10000">10000次/分钟</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label>
+                                        <input type="checkbox" id="apiLogging" checked>
+                                        <span class="checkbox-label">启用API调用日志</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 数据备份 -->
+                    <div class="settings-section" id="backup">
+                        <div class="section-header">
+                            <h2><i class="fas fa-database"></i> 数据备份</h2>
+                            <p>管理系统数据备份和恢复</p>
+                        </div>
+                        
+                        <div class="backup-settings">
+                            <div class="backup-info">
+                                <div class="backup-stat">
+                                    <div class="stat-value">128.5 MB</div>
+                                    <div class="stat-label">数据库大小</div>
+                                </div>
+                                <div class="backup-stat">
+                                    <div class="stat-value">15</div>
+                                    <div class="stat-label">备份文件数量</div>
+                                </div>
+                                <div class="backup-stat">
+                                    <div class="stat-value">2025-11-12</div>
+                                    <div class="stat-label">最后备份时间</div>
+                                </div>
+                            </div>
+                            
+                            <div class="backup-actions">
+                                <button class="btn btn-primary">
+                                    <i class="fas fa-download"></i>
+                                    立即备份
+                                </button>
+                                <button class="btn btn-outline">
+                                    <i class="fas fa-upload"></i>
+                                    恢复数据
+                                </button>
+                                <button class="btn btn-outline">
+                                    <i class="fas fa-trash"></i>
+                                    清理旧备份
+                                </button>
+                            </div>
+                            
+                            <div class="backup-schedule">
+                                <h3>自动备份计划</h3>
+                                <div class="form-group">
+                                    <label>
+                                        <input type="checkbox" id="autoBackup" checked>
+                                        <span class="checkbox-label">启用自动备份</span>
+                                    </label>
+                                </div>
+                                <div class="form-group">
+                                    <label for="backupFrequency">备份频率</label>
+                                    <select id="backupFrequency" class="form-control">
+                                        <option value="daily">每天</option>
+                                        <option value="weekly" selected>每周</option>
+                                        <option value="monthly">每月</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="backupRetention">保留时间</label>
+                                    <select id="backupRetention" class="form-control">
+                                        <option value="7">7天</option>
+                                        <option value="30" selected>30天</option>
+                                        <option value="90">90天</option>
+                                        <option value="365">365天</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/settings.js"></script>
+</body>
+</html>

@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>外呼任务管理 - AI呼叫智能体平台</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/tasks.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 侧边栏 -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-robot"></i> <span>AI呼叫智能体</span></h2>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>首页</span>
+                </a>
+                <a href="agents.html" class="nav-item">
+                    <i class="fas fa-user-robot"></i>
+                    <span>Agent管理</span>
+                </a>
+                <a href="tasks.html" class="nav-item active">
+                    <i class="fas fa-phone"></i>
+                    <span>外呼任务</span>
+                </a>
+                <a href="monitor.html" class="nav-item">
+                    <i class="fas fa-headphones"></i>
+                    <span>实时监听</span>
+                </a>
+                <a href="review.html" class="nav-item">
+                    <i class="fas fa-history"></i>
+                    <span>呼叫回顾</span>
+                </a>
+                <a href="analytics.html" class="nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>数据分析</span>
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    <span>系统设置</span>
+                </a>
+                <a href="help.html" class="nav-item">
+                    <i class="fas fa-question-circle"></i>
+                    <span>帮助中心</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- 主内容区域 -->
+        <div class="main-content">
+            <!-- 顶部导航栏 -->
+            <div class="top-navbar">
+                <div class="nav-left">
+                    <div class="nav-title">外呼任务管理</div>
+                    <div class="breadcrumb">
+                        <a href="dashboard.html">首页</a>
+                        <i class="fas fa-chevron-right"></i>
+                        <span>外呼任务</span>
+                    </div>
+                </div>
+                
+                <div class="nav-right">
+                    <div class="nav-icon" title="消息通知">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">5</span>
+                    </div>
+                    <div class="nav-icon" title="全局搜索">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="nav-icon" title="刷新数据">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <div class="user-info">
+                        <div class="user-avatar">谢</div>
+                        <div class="user-name">谢东方</div>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 内容区域 -->
+            <div class="content-area">
+                <!-- 页面头部 -->
+                <div class="page-header">
+                    <div class="header-left">
+                        <h1>外呼任务管理中心</h1>
+                        <p>管理您的AI外呼任务，监控任务进度和结果</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn btn-primary" onclick="window.location.href='create-task.html'">
+                            <i class="fas fa-plus"></i>
+                            新建任务
+                        </button>
+                        <button class="btn btn-outline">
+                            <i class="fas fa-download"></i>
+                            导入/导出
+                        </button>
+                        <button class="btn btn-outline">
+                            <i class="fas fa-cog"></i>
+                            批量操作
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 任务统计 -->
+                <div class="row">
+                    <div class="col-4">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-play-circle"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-value">8</div>
+                                <div class="stat-label">进行中任务</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-pause-circle"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-value">3</div>
+                                <div class="stat-label">暂停中任务</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-content">
+                                <div class="stat-value">45</div>
+                                <div class="stat-label">已完成任务</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 任务列表 -->
+                <div class="card">
+                    <div class="card-header">
+                        <div class="card-title">
+                            <i class="fas fa-list"></i>
+                            任务列表
+                        </div>
+                        <div class="card-actions">
+                            <span class="total-count">共 56 个任务</span>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table task-table">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 40px;">
+                                            <input type="checkbox" class="select-all">
+                                        </th>
+                                        <th style="width: 200px;">任务名称</th>
+                                        <th style="width: 100px;">类型</th>
+                                        <th style="width: 120px;">Agent</th>
+                                        <th style="width: 100px;">状态</th>
+                                        <th style="width: 100px;">进度</th>
+                                        <th style="width: 120px;">创建时间</th>
+                                        <th style="width: 140px;">操作</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>
+                                            <input type="checkbox" class="select-item">
+                                        </td>
+                                        <td>
+                                            <div class="task-info-cell">
+                                                <div class="task-name">产品推广任务</div>
+                                                <div class="task-id">ID: T10001</div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <span class="badge badge-marketing">营销</span>
+                                        </td>
+                                        <td>
+                                            <div class="agent-info">
+                                                <div class="agent-avatar">张</div>
+                                                <span>张经理</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="status-indicator active"></div>
+                                            <span class="status-text">进行中</span>
+                                        </td>
+                                        <td>
+                                            <div class="progress-container">
+                                                <div class="progress-bar">
+                                                    <div class="progress-fill" style="width: 78%"></div>
+                                                </div>
+                                                <span class="progress-text">78%</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="create-time">2025-11-12</div>
+                                        </td>
+                                        <td>
+                                            <div class="action-buttons">
+                                                <button class="btn btn-sm btn-outline" title="查看详情">
+                                                    <i class="fas fa-eye"></i>
+                                                </button>
+                                                <button class="btn btn-sm btn-outline" title="暂停任务">
+                                                    <i class="fas fa-pause"></i>
+                                                </button>
+                                                <button class="btn btn-sm btn-outline" title="管理任务">
+                                                    <i class="fas fa-cog"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td>
+                                            <input type="checkbox" class="select-item">
+                                        </td>
+                                        <td>
+                                            <div class="task-info-cell">
+                                                <div class="task-name">客户回访任务</div>
+                                                <div class="task-id">ID: T10002</div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <span class="badge badge-service">客服</span>
+                                        </td>
+                                        <td>
+                                            <div class="agent-info">
+                                                <div class="agent-avatar">李</div>
+                                                <span>李专员</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="status-indicator completed"></div>
+                                            <span class="status-text">已完成</span>
+                                        </td>
+                                        <td>
+                                            <div class="progress-container">
+                                                <div class="progress-bar">
+                                                    <div class="progress-fill" style="width: 100%"></div>
+                                                </div>
+                                                <span class="progress-text">100%</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="create-time">2025-11-10</div>
+                                        </td>
+                                        <td>
+                                            <div class="action-buttons">
+                                                <button class="btn btn-sm btn-outline" title="查看报告">
+                                                    <i class="fas fa-chart-bar"></i>
+                                                </button>
+                                                <button class="btn btn-sm btn-outline" title="导出数据">
+                                                    <i class="fas fa-download"></i>
+                                                </button>
+                                                <button class="btn btn-sm btn-outline" title="重新执行">
+                                                    <i class="fas fa-redo"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td>
+                                            <input type="checkbox" class="select-item">
+                                        </td>
+                                        <td>
+                                            <div class="task-info-cell">
+                                                <div class="task-name">问卷调查任务</div>
+                                                <div class="task-id">ID: T10003</div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <span class="badge badge-research">调研</span>
+                                        </td>
+                                        <td>
+                                            <div class="agent-info">
+                                                <div class="agent-avatar">王</div>
+                                                <span>王顾问</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="status-indicator pending"></div>
+                                            <span class="status-text">排队中</span>
+                                        </td>
+                                        <td>
+                                            <div class="progress-container">
+                                                <div class="progress-bar">
+                                                    <div class="progress-fill" style="width: 45%"></div>
+                                                </div>
+                                                <span class="progress-text">45%</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="create-time">2025-11-11</div>
+                                        </td>
+                                        <td>
+                                            <div class="action-buttons">
+                                                <button class="btn btn-sm btn-outline" title="开始任务">
+                                                    <i class="fas fa-play"></i>
+                                                </button>
+                                                <button class="btn btn-sm btn-outline" title="编辑任务">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                                <button class="btn btn-sm btn-outline" title="删除任务">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td>
+                                            <input type="checkbox" class="select-item">
+                                        </td>
+                                        <td>
+                                            <div class="task-info-cell">
+                                                <div class="task-name">催收提醒任务</div>
+                                                <div class="task-id">ID: T10004</div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <span class="badge badge-collection">催收</span>
+                                        </td>
+                                        <td>
+                                            <div class="agent-info">
+                                                <div class="agent-avatar">陈</div>
+                                                <span>陈客服</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="status-indicator failed"></div>
+                                            <span class="status-text">已失败</span>
+                                        </td>
+                                        <td>
+                                            <div class="progress-container">
+                                                <div class="progress-bar">
+                                                    <div class="progress-fill" style="width: 12%"></div>
+                                                </div>
+                                                <span class="progress-text">12%</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="create-time">2025-11-09</div>
+                                        </td>
+                                        <td>
+                                            <div class="action-buttons">
+                                                <button class="btn btn-sm btn-outline" title="重试任务">
+                                                    <i class="fas fa-redo"></i>
+                                                </button>
+                                                <button class="btn btn-sm btn-outline" title="查看错误">
+                                                    <i class="fas fa-exclamation-triangle"></i>
+                                                </button>
+                                                <button class="btn btn-sm btn-outline" title="删除任务">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td>
+                                            <input type="checkbox" class="select-item">
+                                        </td>
+                                        <td>
+                                            <div class="task-info-cell">
+                                                <div class="task-name">活动通知任务</div>
+                                                <div class="task-id">ID: T10005</div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <span class="badge badge-notification">通知</span>
+                                        </td>
+                                        <td>
+                                            <div class="agent-info">
+                                                <div class="agent-avatar">刘</div>
+                                                <span>刘销售</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="status-indicator paused"></div>
+                                            <span class="status-text">已暂停</span>
+                                        </td>
+                                        <td>
+                                            <div class="progress-container">
+                                                <div class="progress-bar">
+                                                    <div class="progress-fill" style="width: 63%"></div>
+                                                </div>
+                                                <span class="progress-text">63%</span>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="create-time">2025-11-08</div>
+                                        </td>
+                                        <td>
+                                            <div class="action-buttons">
+                                                <button class="btn btn-sm btn-outline" title="继续任务">
+                                                    <i class="fas fa-play"></i>
+                                                </button>
+                                                <button class="btn btn-sm btn-outline" title="编辑任务">
+                                                    <i class="fas fa-edit"></i>
+                                                </button>
+                                                <button class="btn btn-sm btn-outline" title="查看进度">
+                                                    <i class="fas fa-chart-line"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- 分页 -->
+                        <div class="pagination">
+                            <div class="pagination-info">
+                                显示 1-5 条，共 56 条记录
+                            </div>
+                            <div class="pagination-controls">
+                                <button class="btn btn-outline btn-sm" disabled>
+                                    <i class="fas fa-chevron-left"></i>
+                                </button>
+                                <button class="btn btn-primary btn-sm">1</button>
+                                <button class="btn btn-outline btn-sm">2</button>
+                                <button class="btn btn-outline btn-sm">3</button>
+                                <span class="pagination-ellipsis">...</span>
+                                <button class="btn btn-outline btn-sm">12</button>
+                                <button class="btn btn-outline btn-sm">
+                                    <i class="fas fa-chevron-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 新建任务模态框 -->
+    <div id="createTaskModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>新建外呼任务</h3>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="taskForm">
+                    <div class="form-group">
+                        <label for="taskName">任务名称</label>
+                        <input type="text" id="taskName" class="form-control" placeholder="请输入任务名称" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="taskType">任务类型</label>
+                        <select id="taskType" class="form-control" required>
+                            <option value="">请选择任务类型</option>
+                            <option value="marketing">营销推广</option>
+                            <option value="service">客户服务</option>
+                            <option value="research">调查问卷</option>
+                            <option value="collection">催收提醒</option>
+                            <option value="notification">活动通知</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="assignedAgent">指派Agent</label>
+                        <select id="assignedAgent" class="form-control" required>
+                            <option value="">请选择Agent</option>
+                            <option value="A10001">张经理 (金融)</option>
+                            <option value="A10002">李专员 (电商)</option>
+                            <option value="A10003">王顾问 (教育)</option>
+                            <option value="A10004">陈客服 (通用)</option>
+                            <option value="A10005">刘销售 (保险)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phoneList">号码列表</label>
+                        <textarea id="phoneList" class="form-control" rows="4" placeholder="请输入手机号码，每行一个" required></textarea>
+                        <div class="form-text">支持导入Excel文件或手动输入号码</div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="startTime">开始时间</label>
+                            <input type="datetime-local" id="startTime" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="endTime">结束时间</label>
+                            <input type="datetime-local" id="endTime" class="form-control" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="callStrategy">呼叫策略</label>
+                        <select id="callStrategy" class="form-control">
+                            <option value="normal">普通模式</option>
+                            <option value="intelligent">智能模式</option>
+                            <option value="peak">高峰期模式</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancelBtn">取消</button>
+                <button class="btn btn-primary" id="submitBtn">创建任务</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/tasks.js"></script>
+</body>
+</html>

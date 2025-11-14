@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新建外呼任务 - AI呼叫智能体平台</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/create-task.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 侧边栏 -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-robot"></i> <span>AI呼叫智能体</span></h2>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>首页</span>
+                </a>
+                <a href="agents.html" class="nav-item">
+                    <i class="fas fa-user-robot"></i>
+                    <span>Agent管理</span>
+                </a>
+                <a href="tasks.html" class="nav-item active">
+                    <i class="fas fa-phone"></i>
+                    <span>外呼任务</span>
+                </a>
+                <a href="analytics.html" class="nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>数据分析</span>
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    <span>系统设置</span>
+                </a>
+                <a href="help.html" class="nav-item">
+                    <i class="fas fa-question-circle"></i>
+                    <span>帮助中心</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- 主内容区域 -->
+        <div class="main-content">
+            <!-- 顶部导航栏 -->
+            <div class="top-navbar">
+                <div class="breadcrumb">
+                    <a href="tasks.html">外呼任务</a>
+                    <span class="separator">/</span>
+                    <span>新建任务</span>
+                </div>
+                <div class="user-info">
+                    <span>欢迎，管理员</span>
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 页面标题 -->
+            <div class="page-header">
+                <h1>新建外呼任务</h1>
+                <p>创建新的外呼任务，配置任务参数和呼叫策略</p>
+            </div>
+
+            <!-- 多步骤向导 -->
+            <div class="wizard-container">
+                <div class="wizard-steps">
+                    <div class="step active" data-step="1">
+                        <div class="step-number">1</div>
+                        <div class="step-text">基本信息</div>
+                    </div>
+                    <div class="step" data-step="2">
+                        <div class="step-number">2</div>
+                        <div class="step-text">任务配置</div>
+                    </div>
+                    <div class="step" data-step="3">
+                        <div class="step-number">3</div>
+                        <div class="step-text">呼叫策略</div>
+                    </div>
+                    <div class="step" data-step="4">
+                        <div class="step-number">4</div>
+                        <div class="step-text">配置完成</div>
+                    </div>
+                </div>
+
+                <!-- 步骤1：基本信息 -->
+                <div class="wizard-content" id="step-1">
+                    <div class="form-section">
+                        <h3>任务基本信息</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="taskName">任务名称 *</label>
+                                <input type="text" id="taskName" placeholder="请输入任务名称" required>
+                                <div class="form-hint">建议使用清晰的任务描述，如"2025年双11产品推广"</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="taskType">任务类型 *</label>
+                                <select id="taskType" required>
+                                    <option value="">请选择任务类型</option>
+                                    <option value="marketing">营销推广</option>
+                                    <option value="service">客户服务</option>
+                                    <option value="survey">问卷调查</option>
+                                    <option value="reminder">提醒通知</option>
+                                    <option value="collection">催收提醒</option>
+                                    <option value="custom">自定义</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="assignedAgent">分配Agent *</label>
+                                <select id="assignedAgent" required>
+                                    <option value="">请选择分配的Agent</option>
+                                    <option value="agent1">张经理 - 金融产品</option>
+                                    <option value="agent2">李专员 - 电商客服</option>
+                                    <option value="agent3">王顾问 - 教育培训</option>
+                                    <option value="agent4">陈客服 - 技术支持</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="taskPriority">任务优先级</label>
+                                <select id="taskPriority">
+                                    <option value="low">低</option>
+                                    <option value="medium" selected>中</option>
+                                    <option value="high">高</option>
+                                    <option value="urgent">紧急</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="taskDescription">任务描述</label>
+                                <textarea id="taskDescription" rows="3" placeholder="请输入任务详细描述..."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="wizard-actions">
+                        <button class="btn btn-secondary" onclick="window.location.href='tasks.html'">取消</button>
+                        <button class="btn btn-primary" onclick="nextStep(2)">下一步</button>
+                    </div>
+                </div>
+
+                <!-- 步骤2：任务配置 -->
+                <div class="wizard-content" id="step-2" style="display:none;">
+                    <div class="form-section">
+                        <h3>任务执行配置</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="phoneList">呼叫号码列表 *</label>
+                                <textarea id="phoneList" rows="6" placeholder="请输入电话号码，每行一个号码" required></textarea>
+                                <div class="form-actions">
+                                    <button type="button" class="btn btn-outline" onclick="importPhoneList()">
+                                        <i class="fas fa-upload"></i> 导入号码
+                                    </button>
+                                    <button type="button" class="btn btn-outline" onclick="clearPhoneList()">
+                                        <i class="fas fa-trash"></i> 清空
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="maxCalls">最大呼叫次数</label>
+                                <input type="number" id="maxCalls" value="3" min="1" max="10">
+                                <div class="form-hint">每个号码的最大尝试次数</div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="startTime">开始时间</label>
+                                <input type="datetime-local" id="startTime">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="endTime">结束时间</label>
+                                <input type="datetime-local" id="endTime">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="callDuration">通话时长限制</label>
+                                <div class="input-group">
+                                    <input type="number" id="callDuration" value="5" min="1" max="60">
+                                    <span class="input-suffix">分钟</span>
+                                </div>
+                                <div class="form-hint">单次通话最长时长限制</div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="concurrentCalls">并发呼叫数</label>
+                                <input type="number" id="concurrentCalls" value="5" min="1" max="20">
+                                <div class="form-hint">同时进行的呼叫数量</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="wizard-actions">
+                        <button class="btn btn-secondary" onclick="prevStep(1)">上一步</button>
+                        <button class="btn btn-primary" onclick="nextStep(3)">下一步</button>
+                    </div>
+                </div>
+
+                <!-- 步骤3：呼叫策略 -->
+                <div class="wizard-content" id="step-3" style="display:none;">
+                    <div class="form-section">
+                        <h3>呼叫策略配置</h3>
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="callStrategy">呼叫策略 *</label>
+                                <select id="callStrategy" required>
+                                    <option value="">请选择呼叫策略</option>
+                                    <option value="sequential">顺序呼叫</option>
+                                    <option value="random">随机呼叫</option>
+                                    <option value="priority">优先级呼叫</option>
+                                    <option value="timezone">时区优化</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="retryInterval">重试间隔</label>
+                                <div class="input-group">
+                                    <input type="number" id="retryInterval" value="30" min="1" max="1440">
+                                    <span class="input-suffix">分钟</span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="maxRetries">最大重试次数</label>
+                                <input type="number" id="maxRetries" value="3" min="0" max="10">
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label>呼叫时段设置</label>
+                                <div class="time-slot-selector">
+                                    <div class="time-slots">
+                                        <label class="time-slot">
+                                            <input type="checkbox" name="timeSlots" value="0-6" checked> 00:00-06:00
+                                        </label>
+                                        <label class="time-slot">
+                                            <input type="checkbox" name="timeSlots" value="6-9" checked> 06:00-09:00
+                                        </label>
+                                        <label class="time-slot">
+                                            <input type="checkbox" name="timeSlots" value="9-12" checked> 09:00-12:00
+                                        </label>
+                                        <label class="time-slot">
+                                            <input type="checkbox" name="timeSlots" value="12-14" checked> 12:00-14:00
+                                        </label>
+                                        <label class="time-slot">
+                                            <input type="checkbox" name="timeSlots" value="14-18" checked> 14:00-18:00
+                                        </label>
+                                        <label class="time-slot">
+                                            <input type="checkbox" name="timeSlots" value="18-22" checked> 18:00-22:00
+                                        </label>
+                                        <label class="time-slot">
+                                            <input type="checkbox" name="timeSlots" value="22-24" checked> 22:00-24:00
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label>特殊日期设置</label>
+                                <div class="holiday-settings">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="skipHolidays"> 跳过节假日
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="skipWeekends"> 跳过周末
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label>智能策略</label>
+                                <div class="smart-settings">
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="optimizeCallTime" checked> 优化呼叫时间（基于历史接通率）
+                                    </label>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" id="detectBusyTone" checked> 智能识别忙音和无法接通
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="wizard-actions">
+                        <button class="btn btn-secondary" onclick="prevStep(2)">上一步</button>
+                        <button class="btn btn-primary" onclick="nextStep(4)">下一步</button>
+                    </div>
+                </div>
+
+                <!-- 步骤4：配置完成 -->
+                <div class="wizard-content" id="step-4" style="display:none;">
+                    <div class="completion-section">
+                        <div class="success-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h3>任务配置完成</h3>
+                        <p>请确认以下任务配置信息，确认无误后创建任务</p>
+
+                        <div class="summary-card">
+                            <div class="summary-section">
+                                <h4>基本信息</h4>
+                                <div class="summary-item">
+                                    <span class="label">任务名称：</span>
+                                    <span id="summary-taskName" class="value"></span>
+                                </div>
+                                <div class="summary-item">
+                                    <span class="label">任务类型：</span>
+                                    <span id="summary-taskType" class="value"></span>
+                                </div>
+                                <div class="summary-item">
+                                    <span class="label">分配Agent：</span>
+                                    <span id="summary-agent" class="value"></span>
+                                </div>
+                            </div>
+
+                            <div class="summary-section">
+                                <h4>任务配置</h4>
+                                <div class="summary-item">
+                                    <span class="label">呼叫号码：</span>
+                                    <span id="summary-phoneCount" class="value"></span>
+                                </div>
+                                <div class="summary-item">
+                                    <span class="label">呼叫时间：</span>
+                                    <span id="summary-callTime" class="value"></span>
+                                </div>
+                                <div class="summary-item">
+                                    <span class="label">并发数量：</span>
+                                    <span id="summary-concurrent" class="value"></span>
+                                </div>
+                            </div>
+
+                            <div class="summary-section">
+                                <h4>呼叫策略</h4>
+                                <div class="summary-item">
+                                    <span class="label">呼叫策略：</span>
+                                    <span id="summary-strategy" class="value"></span>
+                                </div>
+                                <div class="summary-item">
+                                    <span class="label">重试机制：</span>
+                                    <span id="summary-retry" class="value"></span>
+                                </div>
+                                <div class="summary-item">
+                                    <span class="label">智能优化：</span>
+                                    <span id="summary-smart" class="value"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="confirmation-actions">
+                            <button class="btn btn-outline" onclick="prevStep(3)">返回修改</button>
+                            <button class="btn btn-success" onclick="createTask()">
+                                <i class="fas fa-check"></i> 确认创建任务
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/create-task.js"></script>
+</body>
+</html>

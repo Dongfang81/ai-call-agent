@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新建Agent - AI呼叫智能体平台</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/create-agent.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 侧边栏 -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-robot"></i> <span>AI呼叫智能体</span></h2>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item">
+                    <i class="fas fa-home"></i>
+                    <span>首页</span>
+                </a>
+                <a href="agents.html" class="nav-item">
+                    <i class="fas fa-user-robot"></i>
+                    <span>Agent管理</span>
+                </a>
+                <a href="tasks.html" class="nav-item">
+                    <i class="fas fa-phone"></i>
+                    <span>外呼任务</span>
+                </a>
+                <a href="monitor.html" class="nav-item">
+                    <i class="fas fa-headphones"></i>
+                    <span>实时监听</span>
+                </a>
+                <a href="review.html" class="nav-item">
+                    <i class="fas fa-history"></i>
+                    <span>呼叫回顾</span>
+                </a>
+                <a href="analytics.html" class="nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>数据分析</span>
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    <span>系统设置</span>
+                </a>
+                <a href="help.html" class="nav-item">
+                    <i class="fas fa-question-circle"></i>
+                    <span>帮助中心</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- 主内容区域 -->
+        <div class="main-content">
+            <!-- 顶部导航栏 -->
+            <div class="top-navbar">
+                <div class="nav-left">
+                    <div class="nav-title">新建AI Agent</div>
+                    <div class="breadcrumb">
+                        <a href="dashboard.html">首页</a>
+                        <i class="fas fa-chevron-right"></i>
+                        <a href="agents.html">Agent管理</a>
+                        <i class="fas fa-chevron-right"></i>
+                        <span>新建Agent</span>
+                    </div>
+                </div>
+                
+                <div class="nav-right">
+                    <div class="nav-icon" title="消息通知">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">2</span>
+                    </div>
+                    <div class="nav-icon" title="全局搜索">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="nav-icon" title="刷新数据">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <div class="user-info">
+                        <div class="user-avatar">谢</div>
+                        <div class="user-name">谢东方</div>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 内容区域 -->
+            <div class="content-area">
+                <!-- 向导头部 -->
+                <div class="wizard-header">
+                    <h1>创建新的AI呼叫智能体</h1>
+                    <p>请按照以下步骤配置您的AI Agent，智能体将根据您的需求提供个性化的呼叫服务</p>
+                </div>
+
+                <!-- 向导步骤 -->
+                <div class="wizard-steps">
+                    <div class="step-item active" data-step="1">
+                        <div class="step-number">1</div>
+                        <div class="step-info">
+                            <div class="step-title">基本信息</div>
+                            <div class="step-desc">设置Agent基本信息</div>
+                        </div>
+                    </div>
+                    <div class="step-item" data-step="2">
+                        <div class="step-number">2</div>
+                        <div class="step-info">
+                            <div class="step-title">个性配置</div>
+                            <div class="step-desc">定义性格和沟通风格</div>
+                        </div>
+                    </div>
+                    <div class="step-item" data-step="3">
+                        <div class="step-number">3</div>
+                        <div class="step-info">
+                            <div class="step-title">声音定制</div>
+                            <div class="step-desc">选择或克隆声音</div>
+                        </div>
+                    </div>
+                    <div class="step-item" data-step="4">
+                        <div class="step-number">4</div>
+                        <div class="step-info">
+                            <div class="step-title">知识配置</div>
+                            <div class="step-desc">导入业务知识</div>
+                        </div>
+                    </div>
+                    <div class="step-item" data-step="5">
+                        <div class="step-number">5</div>
+                        <div class="step-info">
+                            <div class="step-title">完成配置</div>
+                            <div class="step-desc">确认并创建Agent</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 向导内容区域 -->
+                <div class="wizard-content">
+                    <!-- 步骤1：基本信息 -->
+                    <div class="step-panel active" id="step-1">
+                        <div class="step-header">
+                            <h2>基本信息配置</h2>
+                            <p>为您的AI Agent设置基础信息，包括名称、类型和行业领域</p>
+                        </div>
+                        
+                        <div class="form-panel">
+                            <div class="form-section">
+                                <h3>Agent基本信息</h3>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="agentName">Agent名称 *</label>
+                                        <input type="text" id="agentName" placeholder="例如：张经理、李客服" required>
+                                        <div class="form-hint">建议使用真实姓名+职位，便于识别和管理</div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="agentId">Agent ID</label>
+                                        <input type="text" id="agentId" placeholder="系统自动生成" readonly>
+                                        <div class="form-hint">系统唯一标识符，自动生成</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label for="agentType">Agent类型 *</label>
+                                        <select id="agentType" required>
+                                            <option value="">请选择类型</option>
+                                            <option value="sales">销售型</option>
+                                            <option value="service">客服型</option>
+                                            <option value="consulting">咨询型</option>
+                                            <option value="general">通用型</option>
+                                            <option value="specialized">专业型</option>
+                                        </select>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="agentIndustry">行业领域 *</label>
+                                        <select id="agentIndustry" required>
+                                            <option value="">请选择行业</option>
+                                            <option value="finance">金融</option>
+                                            <option value="ecommerce">电商</option>
+                                            <option value="education">教育</option>
+                                            <option value="insurance">保险</option>
+                                            <option value="realestate">房地产</option>
+                                            <option value="healthcare">医疗健康</option>
+                                            <option value="logistics">物流运输</option>
+                                            <option value="other">其他</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label for="agentDescription">Agent描述</label>
+                                    <textarea id="agentDescription" placeholder="简要描述Agent的主要职责和特点..." rows="3"></textarea>
+                                    <div class="form-hint">不超过200字，用于团队内部识别</div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-section">
+                                <h3>形象设置</h3>
+                                <div class="avatar-section">
+                                    <div class="avatar-preview">
+                                        <div class="avatar-image">张</div>
+                                        <div class="avatar-info">
+                                            <div class="avatar-name">张经理</div>
+                                            <div class="avatar-role">销售顾问</div>
+                                        </div>
+                                    </div>
+                                    <div class="avatar-options">
+                                        <label class="avatar-option">
+                                            <input type="radio" name="avatarStyle" value="professional" checked>
+                                            <span class="avatar-option-label">专业形象</span>
+                                        </label>
+                                        <label class="avatar-option">
+                                            <input type="radio" name="avatarStyle" value="friendly">
+                                            <span class="avatar-option-label">亲切形象</span>
+                                        </label>
+                                        <label class="avatar-option">
+                                            <input type="radio" name="avatarStyle" value="custom">
+                                            <span class="avatar-option-label">自定义形象</span>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 步骤2：个性配置 -->
+                    <div class="step-panel" id="step-2">
+                        <div class="step-header">
+                            <h2>个性配置</h2>
+                            <p>定义AI Agent的沟通风格和性格特点，使其更符合您的业务需求</p>
+                        </div>
+                        
+                        <div class="form-panel">
+                            <div class="form-section">
+                                <h3>沟通风格</h3>
+                                <div class="style-grid">
+                                    <label class="style-option">
+                                        <input type="radio" name="communicationStyle" value="professional">
+                                        <div class="style-card">
+                                            <div class="style-icon">
+                                                <i class="fas fa-user-tie"></i>
+                                            </div>
+                                            <div class="style-info">
+                                                <div class="style-title">专业严谨</div>
+                                                <div class="style-desc">适合金融、法律等正式场景</div>
+                                            </div>
+                                        </div>
+                                    </label>
+                                    <label class="style-option">
+                                        <input type="radio" name="communicationStyle" value="friendly" checked>
+                                        <div class="style-card">
+                                            <div class="style-icon">
+                                                <i class="fas fa-smile"></i>
+                                            </div>
+                                            <div class="style-info">
+                                                <div class="style-title">亲切友好</div>
+                                                <div class="style-desc">适合客服、咨询等场景</div>
+                                            </div>
+                                        </div>
+                                    </label>
+                                    <label class="style-option">
+                                        <input type="radio" name="communicationStyle" value="enthusiastic">
+                                        <div class="style-card">
+                                            <div class="style-icon">
+                                                <i class="fas fa-fire"></i>
+                                            </div>
+                                            <div class="style-info">
+                                                <div class="style-title">热情积极</div>
+                                                <div class="style-desc">适合销售、推广等场景</div>
+                                            </div>
+                                        </div>
+                                    </label>
+                                    <label class="style-option">
+                                        <input type="radio" name="communicationStyle" value="calm">
+                                        <div class="style-card">
+                                            <div class="style-icon">
+                                                <i class="fas fa-moon"></i>
+                                            </div>
+                                            <div class="style-info">
+                                                <div class="style-title">沉稳冷静</div>
+                                                <div class="style-desc">适合技术支持、售后等场景</div>
+                                            </div>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="form-section">
+                                <h3>性格特点调节</h3>
+                                <div class="personality-sliders">
+                                    <div class="slider-group">
+                                        <label>语言活跃度</label>
+                                        <div class="slider-container">
+                                            <input type="range" id="languageActivity" min="1" max="10" value="7">
+                                            <div class="slider-labels">
+                                                <span>简洁</span>
+                                                <span>适度</span>
+                                                <span>活跃</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="slider-group">
+                                        <label>情感表达</label>
+                                        <div class="slider-container">
+                                            <input type="range" id="emotionalExpression" min="1" max="10" value="6">
+                                            <div class="slider-labels">
+                                                <span>克制</span>
+                                                <span>适中</span>
+                                                <span>丰富</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="slider-group">
+                                        <label>专业程度</label>
+                                        <div class="slider-container">
+                                            <input type="range" id="professionalism" min="1" max="10" value="8">
+                                            <div class="slider-labels">
+                                                <span>通俗</span>
+                                                <span>专业</span>
+                                                <span>专家</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="slider-group">
+                                        <label>幽默感</label>
+                                        <div class="slider-container">
+                                            <input type="range" id="humor" min="1" max="10" value="3">
+                                            <div class="slider-labels">
+                                                <span>严肃</span>
+                                                <span>适度</span>
+                                                <span>幽默</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-section">
+                                <h3>智能程度配置</h3>
+                                <div class="intelligence-options">
+                                    <label class="intelligence-option">
+                                        <input type="radio" name="intelligenceLevel" value="basic" checked>
+                                        <div class="intelligence-card">
+                                            <div class="intelligence-title">基础智能</div>
+                                            <div class="intelligence-desc">标准对话能力，适合简单业务场景</div>
+                                            <div class="intelligence-features">
+                                                <span>基础问答</span>
+                                                <span>标准流程</span>
+                                            </div>
+                                        </div>
+                                    </label>
+                                    
+                                    <label class="intelligence-option">
+                                        <input type="radio" name="intelligenceLevel" value="advanced">
+                                        <div class="intelligence-card">
+                                            <div class="intelligence-title">高级智能</div>
+                                            <div class="intelligence-desc">智能对话理解，适合复杂业务</div>
+                                            <div class="intelligence-features">
+                                                <span>智能推理</span>
+                                                <span>情感识别</span>
+                                                <span>多轮对话</span>
+                                            </div>
+                                        </div>
+                                    </label>
+                                    
+                                    <label class="intelligence-option">
+                                        <input type="radio" name="intelligenceLevel" value="expert">
+                                        <div class="intelligence-card">
+                                            <div class="intelligence-title">专家智能</div>
+                                            <div class="intelligence-desc">专家级对话能力，适合专业领域</div>
+                                            <div class="intelligence-features">
+                                                <span>深度分析</span>
+                                                <span>专业判断</span>
+                                                <span>个性化服务</span>
+                                            </div>
+                                        </div>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 步骤3：声音定制 -->
+                    <div class="step-panel" id="step-3">
+                        <div class="step-header">
+                            <h2>声音定制</h2>
+                            <p>选择或克隆声音，使AI Agent的声音更符合您的业务形象</p>
+                        </div>
+                        
+                        <div class="form-panel">
+                            <div class="form-section">
+                                <h3>声音选择方式</h3>
+                                <div class="voice-selection-tabs">
+                                    <div class="tab-buttons">
+                                        <button class="tab-button active" data-tab="preset">预设声音</button>
+                                        <button class="tab-button" data-tab="clone">语音克隆</button>
+                                        <button class="tab-button" data-tab="custom">自定义上传</button>
+                                    </div>
+                                    
+                                    <!-- 预设声音 -->
+                                    <div class="tab-content active" id="preset">
+                                        <div class="voice-grid">
+                                            <label class="voice-option">
+                                                <input type="radio" name="voicePreset" value="voice1" checked>
+                                                <div class="voice-card">
+                                                    <div class="voice-preview">
+                                                        <button class="play-btn">
+                                                            <i class="fas fa-play"></i>
+                                                        </button>
+                                                        <div class="voice-wave">
+                                                            <div class="wave-bar"></div>
+                                                            <div class="wave-bar"></div>
+                                                            <div class="wave-bar"></div>
+                                                            <div class="wave-bar"></div>
+                                                            <div class="wave-bar"></div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="voice-info">
+                                                        <div class="voice-name">专业男声</div>
+                                                        <div class="voice-desc">沉稳专业，适合商务场景</div>
+                                                        <div class="voice-tags">
+                                                            <span class="voice-tag">稳重</span>
+                                                            <span class="voice-tag">清晰</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </label>
+                                            
+                                            <label class="voice-option">
+                                                <input type="radio" name="voicePreset" value="voice2">
+                                                <div class="voice-card">
+                                                    <div class="voice-preview">
+                                                        <button class="play-btn">
+                                                            <i class="fas fa-play"></i>
+                                                        </button>
+                                                        <div class="voice-wave">
+                                                            <div class="wave-bar"></div>
+                                                            <div class="wave-bar"></div>
+                                                            <div class="wave-bar"></div>
+                                                            <div class="wave-bar"></div>
+                                                            <div class="wave-bar"></div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="voice-info">
+                                                        <div class="voice-name">亲切女声</div>
+                                                        <div class="voice-desc">温柔亲切，适合客服场景</div>
+                                                        <div class="voice-tags">
+                                                            <span class="voice-tag">亲切</span>
+                                                            <span class="voice-tag">友好</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </label>
+                                            
+                                            <label class="voice-option">
+                                                <input type="radio" name="voicePreset" value="voice3">
+                                                <div class="voice-card">
+                                                    <div class="voice-preview">
+                                                        <button class="play-btn">
+                                                            <i class="fas fa-play"></i>
+                                                        </button>
+                                                        <div class="voice-wave">
+                                                            <div class="wave-bar"></div>
+                                                            <div class="wave-bar"></div>
+                                                            <div class="wave-bar"></div>
+                                                            <div class="wave-bar"></div>
+                                                            <div class="wave-bar"></div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="voice-info">
+                                                        <div class="voice-name">活力青年</div>
+                                                        <div class="voice-desc">充满活力，适合推广场景</div>
+                                                        <div class="voice-tags">
+                                                            <span class="voice-tag">活力</span>
+                                                            <span class="voice-tag">热情</span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </label>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- 语音克隆 -->
+                                    <div class="tab-content" id="clone">
+                                        <div class="voice-clone-section">
+                                            <h4>语音克隆配置</h4>
+                                            <div class="clone-instructions">
+                                                <div class="clone-step">
+                                                    <div class="step-number">1</div>
+                                                    <div class="step-content">
+                                                        <div class="step-title">准备音频样本</div>
+                                                        <div class="step-desc">请准备10-30秒的清晰语音样本</div>
+                                                    </div>
+                                                </div>
+                                                <div class="clone-step">
+                                                    <div class="step-number">2</div>
+                                                    <div class="step-content">
+                                                        <div class="step-title">上传音频文件</div>
+                                                        <div class="step-desc">支持MP3、WAV格式，文件大小不超过10MB</div>
+                                                    </div>
+                                                </div>
+                                                <div class="clone-step">
+                                                    <div class="step-number">3</div>
+                                                    <div class="step-content">
+                                                        <div class="step-title">等待克隆完成</div>
+                                                        <div class="step-desc">通常需要3-5分钟完成克隆</div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="upload-section">
+                                                <div class="upload-area">
+                                                    <i class="fas fa-microphone-alt"></i>
+                                                    <div class="upload-text">拖拽音频文件到此处，或点击上传</div>
+                                                    <input type="file" id="audioFile" accept="audio/*" hidden>
+                                                    <button class="btn btn-outline" onclick="document.getElementById('audioFile').click()">
+                                                        选择文件
+                                                    </button>
+                                                </div>
+                                                <div class="upload-requirements">
+                                                    <div class="requirement">
+                                                        <i class="fas fa-check-circle"></i>
+                                                        <span>支持格式：MP3、WAV</span>
+                                                    </div>
+                                                    <div class="requirement">
+                                                        <i class="fas fa-check-circle"></i>
+                                                        <span>文件大小：≤10MB</span>
+                                                    </div>
+                                                    <div class="requirement">
+                                                        <i class="fas fa-check-circle"></i>
+                                                        <span>语音清晰：无明显噪音</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- 自定义上传 -->
+                                    <div class="tab-content" id="custom">
+                                        <div class="custom-voice-section">
+                                            <h4>自定义语音配置</h4>
+                                            <div class="custom-options">
+                                                <div class="form-group">
+                                                    <label for="customVoiceFile">上传语音文件</label>
+                                                    <input type="file" id="customVoiceFile" accept="audio/*">
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="voiceSpeed">语速调节</label>
+                                                    <input type="range" id="voiceSpeed" min="0.5" max="2" step="0.1" value="1">
+                                                    <div class="range-labels">
+                                                        <span>慢</span>
+                                                        <span>正常</span>
+                                                        <span>快</span>
+                                                    </div>
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="voicePitch">音调调节</label>
+                                                    <input type="range" id="voicePitch" min="0.5" max="2" step="0.1" value="1">
+                                                    <div class="range-labels">
+                                                        <span>低沉</span>
+                                                        <span>正常</span>
+                                                        <span>高亢</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 步骤4：知识配置 -->
+                    <div class="step-panel" id="step-4">
+                        <div class="step-header">
+                            <h2>知识配置</h2>
+                            <p>导入业务知识库，让AI Agent更了解您的业务和产品</p>
+                        </div>
+                        
+                        <div class="form-panel">
+                            <div class="form-section">
+                                <h3>知识库导入</h3>
+                                <div class="knowledge-options">
+                                    <div class="knowledge-tab">
+                                        <button class="knowledge-btn active" data-type="document">
+                                            <i class="fas fa-file-word"></i>
+                                            文档导入
+                                        </button>
+                                        <button class="knowledge-btn" data-type="qa">
+                                            <i class="fas fa-question-circle"></i>
+                                            Q&A导入
+                                        </button>
+                                        <button class="knowledge-btn" data-type="api">
+                                            <i class="fas fa-plug"></i>
+                                            API接入
+                                        </button>
+                                    </div>
+                                    
+                                    <!-- 文档导入 -->
+                                    <div class="knowledge-content active" id="document">
+                                        <div class="document-upload">
+                                            <div class="upload-area large">
+                                                <i class="fas fa-cloud-upload-alt"></i>
+                                                <div class="upload-text">拖拽文档文件到此处，或点击上传</div>
+                                                <div class="supported-formats">
+                                                    支持格式：PDF、Word、Excel、TXT
+                                                </div>
+                                                <input type="file" id="documentFile" accept=".pdf,.doc,.docx,.xls,.xlsx,.txt" multiple hidden>
+                                                <button class="btn btn-primary" onclick="document.getElementById('documentFile').click()">
+                                                    上传文档
+                                                </button>
+                                            </div>
+                                            
+                                            <div class="document-templates">
+                                                <h4>常用模板</h4>
+                                                <div class="template-grid">
+                                                    <div class="template-card">
+                                                        <i class="fas fa-file-contract"></i>
+                                                        <div class="template-name">产品介绍模板</div>
+                                                        <div class="template-desc">标准产品介绍格式</div>
+                                                        <button class="btn btn-outline btn-sm">下载模板</button>
+                                                    </div>
+                                                    <div class="template-card">
+                                                        <i class="fas fa-file-alt"></i>
+                                                        <div class="template-name">FAQ模板</div>
+                                                        <div class="template-desc">常见问题解答格式</div>
+                                                        <button class="btn btn-outline btn-sm">下载模板</button>
+                                                    </div>
+                                                    <div class="template-card">
+                                                        <i class="fas fa-file-signature"></i>
+                                                        <div class="template-name">服务流程模板</div>
+                                                        <div class="template-desc">标准服务流程文档</div>
+                                                        <button class="btn btn-outline btn-sm">下载模板</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Q&A导入 -->
+                                    <div class="knowledge-content" id="qa">
+                                        <div class="qa-section">
+                                            <div class="qa-import-options">
+                                                <div class="import-option">
+                                                    <h4>批量导入</h4>
+                                                    <div class="import-area">
+                                                        <i class="fas fa-file-csv"></i>
+                                                        <div class="import-text">上传CSV格式的Q&A文件</div>
+                                                        <input type="file" id="qaFile" accept=".csv" hidden>
+                                                        <button class="btn btn-outline" onclick="document.getElementById('qaFile').click()">
+                                                            上传CSV
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                                
+                                                <div class="import-option">
+                                                    <h4>手动添加</h4>
+                                                    <div class="manual-qa">
+                                                        <div class="qa-item">
+                                                            <div class="qa-inputs">
+                                                                <input type="text" placeholder="问题" class="question-input">
+                                                                <input type="text" placeholder="答案" class="answer-input">
+                                                            </div>
+                                                            <button class="btn btn-text">
+                                                                <i class="fas fa-plus"></i>
+                                                            </button>
+                                                        </div>
+                                                        <div class="qa-list">
+                                                            <div class="empty-state">
+                                                                <i class="fas fa-inbox"></i>
+                                                                <div>暂无问题，点击添加第一个问题</div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- API接入 -->
+                                    <div class="knowledge-content" id="api">
+                                        <div class="api-section">
+                                            <div class="api-config">
+                                                <div class="form-group">
+                                                    <label for="apiEndpoint">API端点</label>
+                                                    <input type="text" id="apiEndpoint" placeholder="https://api.example.com/knowledge">
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="apiKey">API密钥</label>
+                                                    <input type="password" id="apiKey" placeholder="请输入API密钥">
+                                                </div>
+                                                <div class="form-group">
+                                                    <label for="syncFrequency">同步频率</label>
+                                                    <select id="syncFrequency">
+                                                        <option value="realtime">实时同步</option>
+                                                        <option value="hourly">每小时</option>
+                                                        <option value="daily">每天</option>
+                                                        <option value="weekly">每周</option>
+                                                    </select>
+                                                </div>
+                                                <button class="btn btn-primary">测试连接</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-section">
+                                <h3>知识库管理</h3>
+                                <div class="knowledge-management">
+                                    <div class="knowledge-stats">
+                                        <div class="stat-item">
+                                            <div class="stat-value">0</div>
+                                            <div class="stat-label">已导入文档</div>
+                                        </div>
+                                        <div class="stat-item">
+                                            <div class="stat-value">0</div>
+                                            <div class="stat-label">问答对数量</div>
+                                        </div>
+                                        <div class="stat-item">
+                                            <div class="stat-value">0</div>
+                                            <div class="stat-label">知识量</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="knowledge-actions">
+                                        <button class="btn btn-outline">
+                                            <i class="fas fa-sync"></i>
+                                            重新训练
+                                        </button>
+                                        <button class="btn btn-outline">
+                                            <i class="fas fa-trash"></i>
+                                            清空知识库
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 步骤5：完成配置 -->
+                    <div class="step-panel" id="step-5">
+                        <div class="step-header">
+                            <h2>完成配置</h2>
+                            <p>确认您的配置信息，创建AI Agent</p>
+                        </div>
+                        
+                        <div class="form-panel">
+                            <div class="summary-section">
+                                <h3>配置总览</h3>
+                                <div class="summary-cards">
+                                    <div class="summary-card">
+                                        <div class="summary-header">
+                                            <i class="fas fa-user"></i>
+                                            <span>基本信息</span>
+                                        </div>
+                                        <div class="summary-content">
+                                            <div class="summary-item">
+                                                <span>Agent名称：</span>
+                                                <span id="summaryName">-</span>
+                                            </div>
+                                            <div class="summary-item">
+                                                <span>Agent类型：</span>
+                                                <span id="summaryType">-</span>
+                                            </div>
+                                            <div class="summary-item">
+                                                <span>行业领域：</span>
+                                                <span id="summaryIndustry">-</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="summary-card">
+                                        <div class="summary-header">
+                                            <i class="fas fa-cog"></i>
+                                            <span>个性配置</span>
+                                        </div>
+                                        <div class="summary-content">
+                                            <div class="summary-item">
+                                                <span>沟通风格：</span>
+                                                <span id="summaryStyle">-</span>
+                                            </div>
+                                            <div class="summary-item">
+                                                <span>智能程度：</span>
+                                                <span id="summaryIntelligence">-</span>
+                                            </div>
+                                            <div class="summary-item">
+                                                <span>情感表达：</span>
+                                                <span id="summaryEmotion">-</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="summary-card">
+                                        <div class="summary-header">
+                                            <i class="fas fa-microphone"></i>
+                                            <span>声音配置</span>
+                                        </div>
+                                        <div class="summary-content">
+                                            <div class="summary-item">
+                                                <span>声音类型：</span>
+                                                <span id="summaryVoice">-</span>
+                                            </div>
+                                            <div class="summary-item">
+                                                <span>语速：</span>
+                                                <span id="summarySpeed">-</span>
+                                            </div>
+                                            <div class="summary-item">
+                                                <span>音调：</span>
+                                                <span id="summaryPitch">-</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="summary-card">
+                                        <div class="summary-header">
+                                            <i class="fas fa-book"></i>
+                                            <span>知识库</span>
+                                        </div>
+                                        <div class="summary-content">
+                                            <div class="summary-item">
+                                                <span>文档数量：</span>
+                                                <span id="summaryDocs">0</span>
+                                            </div>
+                                            <div class="summary-item">
+                                                <span>问答数量：</span>
+                                                <span id="summaryQA">0</span>
+                                            </div>
+                                            <div class="summary-item">
+                                                <span>知识量：</span>
+                                                <span id="summaryKnowledge">0</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="final-config">
+                                <h3>最终配置</h3>
+                                <div class="final-options">
+                                    <label class="checkbox-container">
+                                        <input type="checkbox" id="autoTrain" checked>
+                                        <span class="checkmark"></span>
+                                        <span class="checkbox-label">立即开始训练</span>
+                                    </label>
+                                    
+                                    <label class="checkbox-container">
+                                        <input type="checkbox" id="sendNotification" checked>
+                                        <span class="checkmark"></span>
+                                        <span class="checkbox-label">训练完成时发送通知</span>
+                                    </label>
+                                    
+                                    <label class="checkbox-container">
+                                        <input type="checkbox" id="addToFavorite">
+                                        <span class="checkmark"></span>
+                                        <span class="checkbox-label">添加到常用Agent</span>
+                                    </label>
+                                </div>
+                                
+                                <div class="creation-notice">
+                                    <div class="notice-icon">
+                                        <i class="fas fa-info-circle"></i>
+                                    </div>
+                                    <div class="notice-content">
+                                        <div class="notice-title">创建说明</div>
+                                        <div class="notice-desc">
+                                            创建完成后，系统将自动开始训练AI Agent。训练时间根据知识库大小和配置复杂度而定，通常需要5-30分钟。
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 向导操作栏 -->
+                <div class="wizard-actions">
+                    <div class="action-left">
+                        <button class="btn btn-outline" id="cancelBtn">
+                            <i class="fas fa-times"></i>
+                            取消
+                        </button>
+                    </div>
+                    
+                    <div class="action-center">
+                        <span class="step-info">步骤 <span id="currentStep">1</span> / 5</span>
+                    </div>
+                    
+                    <div class="action-right">
+                        <button class="btn btn-outline" id="prevBtn" disabled>
+                            <i class="fas fa-chevron-left"></i>
+                            上一步
+                        </button>
+                        <button class="btn btn-primary" id="nextBtn">
+                            下一步
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                        <button class="btn btn-success" id="finishBtn" style="display: none;">
+                            <i class="fas fa-check"></i>
+                            完成创建
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/create-agent.js"></script>
+</body>
+</html>

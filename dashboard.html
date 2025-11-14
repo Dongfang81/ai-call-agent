@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>控制台 - AI呼叫智能体平台</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 侧边栏 -->
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fas fa-robot"></i> <span>AI呼叫智能体</span></h2>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <a href="dashboard.html" class="nav-item active">
+                    <i class="fas fa-home"></i>
+                    <span>首页</span>
+                </a>
+                <a href="agents.html" class="nav-item">
+                    <i class="fas fa-user-robot"></i>
+                    <span>Agent管理</span>
+                </a>
+                <a href="tasks.html" class="nav-item">
+                    <i class="fas fa-phone"></i>
+                    <span>外呼任务</span>
+                </a>
+                <a href="monitor.html" class="nav-item">
+                    <i class="fas fa-headphones"></i>
+                    <span>实时监听</span>
+                </a>
+                <a href="review.html" class="nav-item">
+                    <i class="fas fa-history"></i>
+                    <span>呼叫回顾</span>
+                </a>
+                <a href="analytics.html" class="nav-item">
+                    <i class="fas fa-chart-line"></i>
+                    <span>数据分析</span>
+                </a>
+                <a href="settings.html" class="nav-item">
+                    <i class="fas fa-cog"></i>
+                    <span>系统设置</span>
+                </a>
+                <a href="help.html" class="nav-item">
+                    <i class="fas fa-question-circle"></i>
+                    <span>帮助中心</span>
+                </a>
+            </nav>
+        </div>
+
+        <!-- 主内容区域 -->
+        <div class="main-content">
+            <!-- 顶部导航栏 -->
+            <div class="top-navbar">
+                <div class="nav-left">
+                    <div class="nav-title">控制台仪表盘</div>
+                    <div class="breadcrumb">
+                        <a href="dashboard.html">首页</a>
+                        <i class="fas fa-chevron-right"></i>
+                        <span>控制台</span>
+                    </div>
+                </div>
+                
+                <div class="nav-right">
+                    <div class="nav-icon" title="消息通知">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </div>
+                    <div class="nav-icon" title="全局搜索">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <div class="nav-icon" title="刷新数据">
+                        <i class="fas fa-sync-alt"></i>
+                    </div>
+                    <div class="user-info">
+                        <div class="user-avatar">谢</div>
+                        <div class="user-name">谢东方</div>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 内容区域 -->
+            <div class="content-area">
+                <!-- 欢迎信息 -->
+                <div class="welcome-section">
+                    <h1>欢迎回来，谢东方！</h1>
+                    <p>今天是 2025-11-13 | 企业版</p>
+                </div>
+
+                <!-- 关键指标卡片 -->
+                <div class="section-title">
+                    <h2>关键指标</h2>
+                    <div class="time-filter">
+                        <select id="timeRange">
+                            <option value="today">今日</option>
+                            <option value="week">本周</option>
+                            <option value="month">本月</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-4">
+                        <div class="metric-card">
+                            <div class="metric-value">12,580</div>
+                            <div class="metric-label">今日呼叫量</div>
+                            <div class="metric-trend positive">
+                                <i class="fas fa-arrow-up"></i> 12.3%
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="metric-card">
+                            <div class="metric-value">68.5%</div>
+                            <div class="metric-label">接通率</div>
+                            <div class="metric-trend positive">
+                                <i class="fas fa-arrow-up"></i> 5.8%
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="metric-card">
+                            <div class="metric-value">3分42秒</div>
+                            <div class="metric-label">平均通话时长</div>
+                            <div class="metric-trend negative">
+                                <i class="fas fa-arrow-down"></i> 1.2%
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="metric-card">
+                            <div class="metric-value">15.2%</div>
+                            <div class="metric-label">转化率</div>
+                            <div class="metric-trend positive">
+                                <i class="fas fa-arrow-up"></i> 2.1%
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 实时监控 -->
+                <div class="section-title">
+                    <h2>实时监控</h2>
+                    <button class="btn btn-outline btn-sm">
+                        <i class="fas fa-expand"></i> 全屏显示
+                    </button>
+                </div>
+                
+                <div class="row">
+                    <div class="col">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <i class="fas fa-chart-line"></i>
+                                    实时呼叫状态
+                                </div>
+                                <div class="card-actions">
+                                    <button class="btn btn-outline btn-sm">查看详情</button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="call-stats">
+                                    <div class="stat-item">
+                                        <div class="stat-value">12,580</div>
+                                        <div class="stat-label">总呼叫数</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value success">8,617</div>
+                                        <div class="stat-label">接通数</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-value danger">3,963</div>
+                                        <div class="stat-label">挂断数</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="call-chart">
+                                    <div class="chart-placeholder">
+                                        <i class="fas fa-chart-bar"></i>
+                                        <p>呼叫趋势图表区域</p>
+                                        <small>显示24小时内的呼叫量变化趋势</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Agent状态和任务监控 -->
+                <div class="row">
+                    <div class="col-2">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <i class="fas fa-users"></i>
+                                    Agent状态
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="agent-status">
+                                    <div class="status-item">
+                                        <div class="status-indicator online"></div>
+                                        <span class="status-text">在线: 15/20</span>
+                                    </div>
+                                    <div class="status-item">
+                                        <div class="status-indicator busy"></div>
+                                        <span class="status-text">忙碌: 8</span>
+                                    </div>
+                                    <div class="status-item">
+                                        <div class="status-indicator idle"></div>
+                                        <span class="status-text">空闲: 7</span>
+                                    </div>
+                                    <div class="status-item">
+                                        <div class="status-indicator offline"></div>
+                                        <span class="status-text">离线: 5</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="agent-list">
+                                    <h4>Agent列表</h4>
+                                    <div class="agent-item">
+                                        <div class="agent-avatar">张</div>
+                                        <div class="agent-info">
+                                            <div class="agent-name">张经理</div>
+                                            <div class="agent-industry">金融</div>
+                                        </div>
+                                        <div class="agent-status-badge busy">忙碌</div>
+                                    </div>
+                                    <div class="agent-item">
+                                        <div class="agent-avatar">李</div>
+                                        <div class="agent-info">
+                                            <div class="agent-name">李专员</div>
+                                            <div class="agent-industry">电商</div>
+                                        </div>
+                                        <div class="agent-status-badge idle">空闲</div>
+                                    </div>
+                                    <div class="agent-item">
+                                        <div class="agent-avatar">王</div>
+                                        <div class="agent-info">
+                                            <div class="agent-name">王顾问</div>
+                                            <div class="agent-industry">教育</div>
+                                        </div>
+                                        <div class="agent-status-badge busy">忙碌</div>
+                                    </div>
+                                    <div class="agent-item">
+                                        <div class="agent-avatar">陈</div>
+                                        <div class="agent-info">
+                                            <div class="agent-name">陈客服</div>
+                                            <div class="agent-industry">客服</div>
+                                        </div>
+                                        <div class="agent-status-badge idle">空闲</div>
+                                    </div>
+                                </div>
+                                
+                                <button class="btn btn-outline btn-sm mt-3">
+                                    查看全部Agent
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-2">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="card-title">
+                                    <i class="fas fa-tasks"></i>
+                                    进行中外呼任务
+                                </div>
+                                <div class="card-actions">
+                                    <button class="btn btn-primary btn-sm" onclick="window.location.href='create-task.html'">
+                                        <i class="fas fa-plus"></i> 新建任务
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <div class="task-list">
+                                    <div class="task-item">
+                                        <div class="task-info">
+                                            <div class="task-name">产品推广任务 (金融)</div>
+                                            <div class="task-progress">
+                                                <div class="progress-bar">
+                                                    <div class="progress-fill" style="width: 78%"></div>
+                                                </div>
+                                                <span class="progress-text">78%</span>
+                                            </div>
+                                            <div class="task-status">进行中</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="task-item">
+                                        <div class="task-info">
+                                            <div class="task-name">客户回访任务 (电商)</div>
+                                            <div class="task-progress">
+                                                <div class="progress-bar">
+                                                    <div class="progress-fill" style="width: 45%"></div>
+                                                </div>
+                                                <span class="progress-text">45%</span>
+                                            </div>
+                                            <div class="task-status">排队中</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="task-item">
+                                        <div class="task-info">
+                                            <div class="task-name">问卷调查任务 (教育)</div>
+                                            <div class="task-progress">
+                                                <div class="progress-bar">
+                                                    <div class="progress-fill" style="width: 92%"></div>
+                                                </div>
+                                                <span class="progress-text">92%</span>
+                                            </div>
+                                            <div class="task-status">已完成</div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="task-actions">
+                                    <button class="btn btn-outline btn-sm">查看全部</button>
+                                    <button class="btn btn-primary btn-sm">快速创建</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 快速操作 -->
+                <div class="section-title">
+                    <h2>快速操作</h2>
+                </div>
+                
+                <div class="row">
+                    <div class="col-3">
+                        <div class="quick-action-card">
+                            <i class="fas fa-user-plus"></i>
+                            <h3>新建Agent</h3>
+                            <p>创建新的AI呼叫智能体</p>
+                            <button class="btn btn-primary" onclick="window.location.href='create-agent.html'">开始创建</button>
+                        </div>
+                    </div>
+                    <div class="col-3">
+                        <div class="quick-action-card">
+                            <i class="fas fa-phone-volume"></i>
+                            <h3>快速外呼</h3>
+                            <p>立即发起新的外呼任务</p>
+                            <button class="btn btn-success" onclick="window.location.href='create-task.html'">开始外呼</button>
+                        </div>
+                    </div>
+                    <div class="col-3">
+                        <div class="quick-action-card">
+                            <i class="fas fa-headphones"></i>
+                            <h3>实时监听</h3>
+                            <p>监控进行中的通话并接管</p>
+                            <button class="btn btn-warning" onclick="window.location.href='monitor.html'">开始监听</button>
+                        </div>
+                    </div>
+                    <div class="col-3">
+                        <div class="quick-action-card">
+                            <i class="fas fa-history"></i>
+                            <h3>呼叫回顾</h3>
+                            <p>查看历史通话记录和评估</p>
+                            <button class="btn btn-info" onclick="window.location.href='review.html'">查看回顾</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
